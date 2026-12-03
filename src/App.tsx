@@ -22,7 +22,6 @@ import { SizeGuide } from "./components/SizeGuide";
 import { HelpPage } from "./components/HelpPage";
 import { LunchBagSeoPage } from "./components/LunchBagSeoPage";
 import { Footer, Header, type RouteName } from "./components/Layout";
-import { api } from "./lib/api";
 import { useMotionSystem } from "./lib/motion";
 import { applySeo, siteUrl } from "./lib/seo";
 import { getJournalPost } from "./journal";
@@ -63,14 +62,13 @@ function parsePath(): Route {
 }
 
 export default function App() {
-  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const products = initialProducts;
   const [route, setRoute] = useState<Route>(parsePath);
   const [panel, setPanel] = useState<Panel>(null);
   const [quickView, setQuickView] = useState<{ product: Product; variantId?: string } | null>(null);
   const [variant, setVariant] = useState("ink");
   const [query, setQuery] = useState("");
   const [colorSelections, setColorSelections] = useState<Record<string, string>>({});
-  const [apiError, setApiError] = useState("");
   const firstRender = useRef(true);
 
   useMotionSystem();
@@ -209,16 +207,6 @@ export default function App() {
     });
   }, [route.name, routeProduct, route.slug]);
 
-  useEffect(() => {
-    api<{ products: Product[] }>("/api/products")
-      .then((data) => setProducts(data.products))
-      .catch(() =>
-        setApiError(
-          "The shop is temporarily offline. You can browse, but please try again before ordering.",
-        ),
-      );
-  }, []);
-
   const searchResults = listedProducts(products).filter((p) =>
     `${p.name} ${p.size} ${p.capacityL} litres ${p.fitsShort} ${p.bestFor} ${p.dimensions} ${p.variants.map((v) => v.name).join(" ")}`
       .toLowerCase()
@@ -257,7 +245,6 @@ export default function App() {
   }
 
   function showPanel(next: Panel) {
-    setApiError("");
     setPanel(next);
   }
 
@@ -284,12 +271,6 @@ export default function App() {
         onShop={goShop}
         onSearch={() => showPanel("search")}
       />
-
-      {apiError && (
-        <div className="connection-notice" role="status">
-          {apiError}
-        </div>
-      )}
 
       <div id="main" className="main-region" tabIndex={-1}>
       <div className="route-view" key={routeKey}>

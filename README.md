@@ -69,8 +69,8 @@
 
 - `/little-else` 与 `/lunch-bag` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。
 - 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList。
-- 开发与客户端导航通过 DOM 更新 head；生产环境 Express 会把同一份 meta/JSON-LD 直接注入 `index.html`，让爬虫不用执行 JS 也能读到标题、描述、canonical 和 schema。
-- `/sitemap.xml`、`/robots.txt` 由生产服务器按当前域名生成；sitemap 包含两个 SEO 页与 15L / 25L 商品页。部署时设置 `SITE_URL` 与 `VITE_SITE_URL` 为真实域名。
+- 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
+- `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。上线前把里面的占位域名 `littleelse.com` 换成真实域名，并同步设置 `VITE_SITE_URL`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
@@ -96,9 +96,10 @@ SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jp
 ## 技术栈
 
 - React 19 + TypeScript / TSX + Vite
-- History API 路由：`/shop`、`/shop/:id`、`/story`、`/journal/:slug`；没有 hash，开发与生产都支持直接访问
-- Node.js + Express 5 + Zod
-- Node 内置 SQLite，本地持久化订阅邮箱（站点不收款，订单在 TikTok Shop 完成）
+- 纯静态前端：没有 Node 服务、没有数据库、没有 API；`npm run build` 产出的 `dist/` 可直接部署
+- History API 路由：`/shop`、`/shop/:id`、`/story`、`/journal/:slug`；没有 hash，静态托管需要把未知路径 fallback 到 `index.html`
+- 商品数据在 `shared/catalog.ts`，前端直接 import，不做运行时请求
+- 订阅表单只写入浏览器 `localStorage`，不发请求、不发邮件
 - Lucide 图标、原生 HTML `<dialog>`（键盘焦点管理及 Escape 关闭）
 - 无 UI 框架、无运行时字体请求
 
@@ -113,21 +114,17 @@ npm run dev
 
 前台：http://127.0.0.1:5173
 
-API：http://127.0.0.1:3001/api/health
-
-Vite 将 `/api` 请求代理到 Node 服务，无需额外配置跨域。
-
 ## 构建及测试
 
 ```sh
 npm run build
 npm test
-npm start
+npm run preview
 ```
 
-生产构建后访问 http://127.0.0.1:3001 。同一 Node 进程提供静态资源与 API，仅监听本机。
+`npm run build` 只做类型检查并把静态文件输出到 `dist/`；`npm run preview` 在 http://127.0.0.1:4173 起本地静态预览（Vite 自带，仅用于验收）。把 `dist/` 放到任意静态托管即可上线；History 路由需要配置 fallback 到 `index.html`（Netlify `_redirects`、Vercel rewrites 或 Nginx `try_files`）。
 
-测试覆盖商品目录与价格、订阅同意与去重、TikTok Shop 链接解析（含变体覆盖、只接受 http(s)）、跳转链接的 UTM 参数、未知 API 以及 JSON 错误。
+测试覆盖商品目录与占位商品、订阅校验与去重、TikTok Shop 链接解析（含变体覆盖、只接受 http(s)）、跳转链接的 UTM 参数。
 
 ## 目录
 
@@ -137,7 +134,6 @@ src/content.ts                  品牌文案、产品细节、场景、FAQ、帮
 src/journal.ts                  Field notes 文章数据
 shared/tiktok-shop.ts           TikTok Shop 店铺/商品链接配置与跳转助手
 shared/seo.ts                   SEO meta、FAQ、JSON-LD、页面 schema
-server/seo.ts                   生产环境 SEO meta 注入
 src/components/HomePage.tsx     Landing 首页
 src/components/BrandSeoPage.tsx 品牌 SEO 页 `/little-else`
 src/components/LunchBagSeoPage.tsx 午餐包 SEO 页 `/lunch-bag`
@@ -158,14 +154,13 @@ src/components/Graphics.tsx     定制字标、品牌印章
 public/brand/*.svg              字标、mailer、hangtag、woven label
 src/components/Faq.tsx          FAQ 折叠列表
 src/components/Modal.tsx        通用弹窗与搜索抽屉
-src/lib/api.ts                  API 请求
+src/lib/newsletter.ts           订阅校验、localStorage 去重
 src/lib/seo.ts                  title/meta/canonical/JSON-LD 管理
 src/styles.css                  视觉系统与响应式样式
 shared/catalog.ts               商品、配色、容量与价格配置
-server/app.ts                   API 与校验
-server/store.ts                 SQLite 表结构（订阅）
-server/index.ts                 服务入口与生产静态文件服务
-server/app.test.ts              API 集成测试
+tests/                          纯逻辑单测（商品目录、订阅、TikTok Shop 链接）
+public/sitemap.xml              静态 sitemap（域名需手动替换）
+public/robots.txt               静态 robots.txt
 public/fonts/                   自托管 Switzer（Fontshare，ITF Free Font License）
 public/images/                  商品图；real/ 为 TikTok Shop 实拍，其余为概念图
 docs/assets/                    商品图 PNG 源文件（不参与构建）
@@ -198,22 +193,20 @@ docs/qa/                        本轮验收截图与方向板
 - 链接从 TikTok Shop 卖家后台 → 商品 → 分享/复制链接获取。`shop.tiktok.com/us/pdp/<slug>/<productId>` 与 `vt.tiktok.com` 短链都能用。
 - 当前 15L / 25L 共用同一个 TikTok Shop 商品页（规格在 TikTok Shop 内选）；Yoga Sock 与 One-Piece 是占位商品，没有链接，且标记为 hidden 暂不展示。
 
-## API
+## 数据与订阅（无后端）
 
-- `GET /api/health`：服务状态
-- `GET /api/products`：商品与货币
-- `POST /api/newsletter`：`{ email, consent: true }`
+站点没有服务端：没有 API、没有数据库、没有 Node 运行时。商品直接来自 `shared/catalog.ts`，页面 import 后渲染；支付与履约仍在 TikTok Shop 完成。
 
-站点不再接收订单：支付与履约在 TikTok Shop 完成，`POST /api/orders` 已移除。订阅邮箱写入本地 SQLite，不接邮件服务。
+页脚订阅表单全部在浏览器里完成：`src/lib/newsletter.ts` 校验邮箱与同意勾选，把规范化后的地址写进 `localStorage`（键 `little-else:subscribers`）并去重。它不发请求、不发邮件、不上传任何数据；清空浏览器存储即可重置。浏览器禁用存储时，表单会给出对应提示。
 
-可用环境变量见 `.env.example`。Node 不自动加载 `.env`：可直接在终端设置变量，或使用 `node --env-file=.env --import tsx server/index.ts`。`DATA_DIR` 指定数据库目录，`PORT` 指定后端端口；更改 API 端口时同步调整 `vite.config.ts` 代理。
+唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，上线前把占位域名 `littleelse.com` 换成真实域名。
 
 ## 演示边界
 
 - 品牌名称、经营服饰与包袋、品类范围（午餐包、瑜伽袜、连体裤）来自用户资料。午餐包是真实商品数据；Yoga / One-pieces 是占位商品（占位图、假 SKU/价格），只为把 Shop 的商品卡和购买动线做完整，不代表真实库存。品牌语气、品牌页与产品页文案按“配饰品牌 / the little else is the point”的方向重写。
 - 商品主图、容量、尺寸、颜色与价格来自品牌 TikTok Shop 商品页（2026-11 抓取）；库存为演示数据；运费与税费以 TikTok Shop 结算页为准。首页、Story、Journal 的图已改用真实 campaign 图；Journal 不再使用午餐包 AI 商品图。包体材料、保温时长、食品接触安全等最终参数尚未确认，页面中以 “sample specification / to be confirmed” 标注。
 - 没有虚构的用户评价、媒体报道、销量或环保认证。信任来自产品信息、护理与退换说明、尺寸对比和透明的演示状态。
-- 站点不收款、不发货、不发订单邮件；支付、配送、退换都在 TikTok Shop 完成。订阅只写入本地 SQLite，不发送邮件。请使用虚构信息测试；数据写入运行本项目的机器。
+- 站点不收款、不发货、不发订单邮件；支付、配送、退换都在 TikTok Shop 完成。订阅只写在本浏览器的 `localStorage`，不上传、不发送邮件。请使用虚构信息测试。
 - 实际营业前需补齐横版高清实拍、真实库存与参数，确认 TikTok Shop 各商品链接与价格一致，接入邮件与真实库存系统，确定税费、目标市场、配送与退货条款、正式隐私政策，并根据部署环境配置域名和 HTTPS。
 
 ## 字体与素材

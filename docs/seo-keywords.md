@@ -87,7 +87,7 @@
 - `src/components/LunchBagSeoPage.tsx`：H1 改为 `The Little Else insulated lunch bag, in 15L and 25L.`；新增 `Why a PEVA lining?` H2；尺寸/材质/装载/FAQ 文案围绕 15L、25L、PEVA、strap、pockets 重写；图片 alt 带上容量与材质词。
 - `src/components/BrandSeoPage.tsx`：品牌 H1 保留，正文补 `insulated lunch bag in 15L and 25L`、PEVA、3 色；内链锚文本带品类词。
 - `src/App.tsx`：商品页 title 改为 `15L / 25L Insulated Lunch Bag | Little Else`；首页、选购页、尺寸页 description 同步。
-- `server/index.ts`：sitemap 补 `/shop/lunch-bag-15l`、`/shop/lunch-bag-25l`。
+- `public/sitemap.xml`：sitemap 补 `/shop/lunch-bag-15l`、`/shop/lunch-bag-25l`。
 - `shared/catalog.ts`：商品数据改为 15L / 25L + Black / Grey / Navy + PEVA / 可拆肩带 / 口袋；价格改为按 SKU 的真实区间（$13.37–$16.99）。
 - `public/images/real/`：商品图换成 TikTok Shop 实拍原图，主图随颜色切换（Black / Grey / Navy）；细节图为 Grey。
 - `src/components/ProductImage.tsx`：去掉三色拼图裁切，改为按颜色 + 视图读取真实照片。

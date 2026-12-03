@@ -1,6 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Search } from "lucide-react";
-import { api } from "../lib/api";
+import {
+  browserStorage,
+  saveSubscriber,
+  validateSubscription,
+} from "../lib/newsletter";
 import { Wordmark } from "./Graphics";
 import { tiktokStoreLink, withTikTokTracking } from "../../shared/tiktok-shop";
 
@@ -114,23 +118,22 @@ export function Footer({
   onSearch: () => void;
   onPreview: () => void;
 }) {
-  const [state, setState] = useState({ pending: false, message: "", error: false });
+  const [state, setState] = useState({ message: "", error: false });
   const store = tiktokStoreLink();
-  async function subscribe(event: FormEvent<HTMLFormElement>) {
+  function subscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const values = new FormData(form);
-    setState({ pending: true, message: "", error: false });
-    try {
-      const result = await api<{ message: string }>("/api/newsletter", {
-        email: values.get("email"),
-        consent: values.get("consent") === "on",
-      });
-      setState({ pending: false, message: result.message, error: false });
-      form.reset();
-    } catch (error) {
-      setState({ pending: false, message: (error as Error).message, error: true });
+    const email = String(values.get("email") || "");
+    const consent = values.get("consent") === "on";
+    const invalid = validateSubscription(email, consent);
+    if (invalid) {
+      setState({ message: invalid, error: true });
+      return;
     }
+    const result = saveSubscriber(email, browserStorage());
+    setState({ message: result.message, error: false });
+    form.reset();
   }
   return (
     <footer className="site-footer" data-reveal-group>
@@ -161,16 +164,15 @@ export function Footer({
                 required
                 maxLength={254}
               />
-              <button disabled={state.pending}>
-                {state.pending ? "Saving" : "Subscribe"}
-              </button>
+              <button>Subscribe</button>
             </div>
             <label className="footer-consent">
               <input type="checkbox" name="consent" required />I agree to receive
               occasional news from Little Else.
             </label>
             <p className={`footer-message ${state.error ? "error" : ""}`} aria-live="polite">
-              {state.message || "Preview: sign-ups are saved locally. No emails are sent."}
+              {state.message ||
+                "Preview: sign-ups are saved in this browser. No emails are sent."}
             </p>
           </form>
         </div>
