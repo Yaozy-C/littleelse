@@ -74,7 +74,7 @@
 - `/little-else`、`/lunch-bag` 与 `/tiktok-shop` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。`/tiktok-shop` 是 TikTok Shop 购买落地页，不复述午餐包规格。
 - 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
 - 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
-- `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。部署前把其中的 `littleelse.com` 换成正式域名，并同步设置 `VITE_SITE_URL`。
+- `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。当前正式域名为 `littleelse.club`；sitemap / robots 已按它写死，`VITE_SITE_URL` 也应为 `https://littleelse.club`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
@@ -177,7 +177,7 @@ npx wrangler deploy
 
 ### 上线前检查
 
-1. `VITE_SITE_URL`、`public/sitemap.xml`、`public/robots.txt` 三处域名保持一致（当前写的是 `littleelse.com`）。
+1. `VITE_SITE_URL`、`public/sitemap.xml`、`public/robots.txt` 三处域名保持一致（当前写的是 `littleelse.club`）。
 2. 构建产物里确认 `/sitemap.xml` 返回 XML、`/robots.txt` 返回文本。
 3. 直接访问深层路由不 404，刷新不丢页面。
 4. HTTPS 由 Cloudflare 自动处理，不需要额外配置。
@@ -257,7 +257,7 @@ docs/qa/                        验收截图与方向板
 
 站点没有账号与表单提交；唯一的用户数据采集是 Google Tag Manager / GA4 的访问统计，说明见“访问统计”。页脚的邮件订阅暂未上线；需要收集邮箱时，接入邮件服务（Mailchimp、Buttondown、ConvertKit 等）并补好隐私政策后再加回表单。
 
-唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，部署前把 `littleelse.com` 换成正式域名。
+唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，当前指向 `https://littleelse.club`。
 
 ## 访问统计
 
@@ -282,7 +282,7 @@ docs/qa/                        验收截图与方向板
 **上线前必须处理**
 
 - **合规**：GTM / GA4 会写 `_ga` 等 Cookie，面向欧盟/英国需要 Cookie 同意（Consent Mode v2）与正式隐私政策；上线前补齐。
-- **域名**：把 `public/sitemap.xml`、`public/robots.txt` 里的 `littleelse.com` 换成正式域名，并设置 `VITE_SITE_URL`。
+- **域名**：确认 `public/sitemap.xml`、`public/robots.txt` 为 `https://littleelse.club`，并设置 `VITE_SITE_URL=https://littleelse.club`。
 - **商品资料**：Yoga Sock 与 One-Piece 尚未上架；上架前补真实图片、SKU、价格和 TikTok Shop 链接。
 - **参数核对**：材料（Oxford 外层 / PEVA 内衬）、容量、尺寸与护理说明需与实物一致；保温时长和食品接触安全信息补齐后再对外承诺。
 - **价格同步**：TikTok Shop 改价时同步更新 `shared/catalog.ts`。
