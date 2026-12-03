@@ -176,20 +176,20 @@ export const faqs: Faq[] = [
     topic: "The brand",
     question: "When is the clothing coming?",
     answer:
-      "When it meets the same standard. The lunch bag is the first object; yoga socks and one-pieces are next. Join the Little Letter for the release.",
+      "When it meets the same standard. The lunch bag is the first object; yoga socks and one-pieces are next.",
   },
 ];
 
 export const materials = [
-  { label: "Outer", value: "Oxford fabric. Sample specification." },
+  { label: "Outer", value: "Oxford fabric." },
   {
     label: "Lining",
-    value: "Leak-proof PEVA lining, wipe clean. Final composition to be confirmed.",
+    value: "Leak-proof PEVA lining, wipe clean.",
   },
   { label: "Zip", value: "Wide zip with a rounded pull." },
   {
     label: "Strap",
-    value: "Removable, adjustable nylon shoulder strap. Sample hardware.",
+    value: "Removable, adjustable nylon shoulder strap.",
   },
   {
     label: "Pockets",

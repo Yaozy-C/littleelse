@@ -1,6 +1,8 @@
 # Little Else
 
-配饰品牌的独立站演示项目。Little Else 做的是“日常里那一点不必要、但让你觉得像自己的东西”；店铺会覆盖午餐包、瑜伽袜、连体裤等配饰，午餐包只是其中一个品类，不是品牌全部。
+配饰品牌 Little Else 的官方独立站。Little Else 做的是“日常里那一点不必要、但让你觉得像自己的东西”；店铺覆盖午餐包、瑜伽袜、连体裤等配饰，午餐包只是其中一个品类，不是品牌全部。
+
+站点是纯静态前端：商品数据随页面一起构建，购买与履约在 TikTok Shop 完成，站内不收款、不发货。
 
 品牌精神：**The little else is the point.**
 > The main thing gets you through the day.  
@@ -11,7 +13,7 @@
 - `/` 是 landing page：分栏品牌 hero（钴蓝字标 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out。首页不放长文案、商品规格或商品卡。
 - `/story` 是品牌页：讲“为什么配饰重要、我们为哪些时刻做东西、我们相信什么样的安静”，不出现商品网格和价格。
 - `/journal` 是内容页：三条 Field notes（Design / Studio / One-pieces），`/journal/:slug` 是单篇；Journal 是品牌编辑内容，不是午餐包博客。
-- `/shop` 是 collection 页：品类筛选 + 6 张商品卡（15L / 25L × 三色），午餐包是真实商品数据。Yoga / One-pieces 是占位商品，数据保留但用 `hidden: true` 暂不上架：不出现在商品卡、筛选计数、搜索、PDP 路由和 sitemap 里。
+- `/shop` 是 collection 页：品类筛选 + 6 张商品卡（15L / 25L × 三色），午餐包是在售商品。Yoga / One-pieces 尚未上架，数据保留但用 `hidden: true` 标记：不出现在商品卡、筛选计数、搜索、PDP 路由和 sitemap 里。
 - `/shop/:id` 是单品详情；旧的 `/products/:id` 保留为兼容别名。
 
 首页是 landing，不在首屏堆完整商品网格；选购动作集中到 `/shop`，品牌叙事在 `/story`，规格在 `/shop/:id`。
@@ -70,7 +72,7 @@
 - `/little-else` 与 `/lunch-bag` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。
 - 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList。
 - 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
-- `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。上线前把里面的占位域名 `littleelse.com` 换成真实域名，并同步设置 `VITE_SITE_URL`。
+- `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。部署前把其中的 `littleelse.com` 换成正式域名，并同步设置 `VITE_SITE_URL`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
@@ -78,20 +80,20 @@ SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jp
 
 ## 商品数据
 
-午餐包是真实商品数据；Yoga（瑜伽袜）与 One-pieces（连体裤）是占位商品，图片、SKU、价格都为演示值，等真实资料替换。**这两位目前标了 `hidden: true`，全站不展示**；去掉标记即可重新上架。午餐包两个容量、三种颜色：
+在售商品是午餐包 15L / 25L。Yoga（瑜伽袜）与 One-pieces（连体裤）尚未上架，数据暂存在 catalog 里并标记 `hidden: true`，全站不展示；上架前需补真实图片、SKU、价格与 TikTok Shop 链接。午餐包两个容量、三种颜色：
 
 - 15L — 30 × 22 × 23 cm — 从 $13.37 起（Black $15.86 / Grey $13.37 / Navy $13.59）
 - 25L — 35 × 28 × 28 cm — 从 $13.59 起（Black $16.99 / Grey $13.59 / Navy $14.16）
 - 三种颜色：**Black**、**Grey**、**Navy**。
 - Oxford 布外层 + 防漏 **PEVA** 内衬，可拆可调肩带，前拉链袋、侧网袋与盖内网袋；25L 额外有餐具固定带。
-- 商品图、容量、尺寸、颜色与价格取自品牌 TikTok Shop 商品页（2026-11 抓取）；库存仍为演示数据。
-- 每个尺寸都有装载清单、适用场景、重量和材质样例。
+- 商品图、容量、尺寸、颜色与价格取自品牌 TikTok Shop 商品页（2026-11 抓取）；库存与履约以 TikTok Shop 为准。
+- 每个尺寸都有装载清单、适用场景、重量和材质说明；保温与食品接触参数以页面标注为准。
 
-占位商品（仅用于 Shop / PDP 结构演示，数据为虚构）：
+尚未上架的品类（`hidden: true`，数据为预填，待替换）：
 
 - **The Yoga Sock** — One size；Bone / Charcoal；$18。
 - **The One-Piece** — S / M / L × Black / Olive；$98。
-- 占位商品卡和 PDP 都显示 placeholder note；真实图片、SKU、材质与库存待补。
+- 去掉 `hidden` 并补齐真实资料后即可上架；在此之前商品卡、搜索和 sitemap 都不会出现它们。
 
 ## 技术栈
 
@@ -99,7 +101,7 @@ SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jp
 - 纯静态前端：没有 Node 服务、没有数据库、没有 API；`npm run build` 产出的 `dist/` 可直接部署
 - History API 路由：`/shop`、`/shop/:id`、`/story`、`/journal/:slug`；没有 hash，静态托管需要把未知路径 fallback 到 `index.html`
 - 商品数据在 `shared/catalog.ts`，前端直接 import，不做运行时请求
-- 订阅表单只写入浏览器 `localStorage`，不发请求、不发邮件
+- 不收集用户数据：没有订阅表单、没有账号、没有埋点
 - Lucide 图标、原生 HTML `<dialog>`（键盘焦点管理及 Escape 关闭）
 - 无 UI 框架、无运行时字体请求
 
@@ -112,7 +114,7 @@ npm install
 npm run dev
 ```
 
-前台：http://127.0.0.1:5173
+开发地址：http://127.0.0.1:5173
 
 ## 构建及测试
 
@@ -122,9 +124,21 @@ npm test
 npm run preview
 ```
 
-`npm run build` 只做类型检查并把静态文件输出到 `dist/`；`npm run preview` 在 http://127.0.0.1:4173 起本地静态预览（Vite 自带，仅用于验收）。把 `dist/` 放到任意静态托管即可上线；History 路由需要配置 fallback 到 `index.html`（Netlify `_redirects`、Vercel rewrites 或 Nginx `try_files`）。
+`npm run build` 做类型检查并把静态文件输出到 `dist/`；`npm run preview` 在 http://127.0.0.1:4173 预览生产构建。部署步骤见下一节。
 
-测试覆盖商品目录与占位商品、订阅校验与去重、TikTok Shop 链接解析（含变体覆盖、只接受 http(s)）、跳转链接的 UTM 参数。
+测试覆盖商品目录与隐藏商品、TikTok Shop 链接解析（含变体覆盖、只接受 http(s)）、跳转链接的 UTM 参数。
+
+## 部署
+
+`dist/` 是纯静态产物，上传到任意静态托管即可：Netlify、Vercel、Cloudflare Pages、S3 + CloudFront 或自有 Nginx。
+
+1. 构建时设置 `VITE_SITE_URL=https://<正式域名>`，让 canonical 与 Open Graph 使用正式域名；不设置时会退回 `window.location.origin`。
+2. 配置 SPA fallback，把未命中的路径重写到 `index.html`，否则直接访问 `/shop/...`、`/journal/...` 会 404：
+   - Netlify：`/*  /index.html  200`
+   - Vercel：rewrites 里配 `{ "source": "/(.*)", "destination": "/index.html" }`
+   - Nginx：`try_files $uri $uri/ /index.html;`
+3. 把 `public/sitemap.xml`、`public/robots.txt` 里的 `littleelse.com` 换成正式域名，构建后确认 `/sitemap.xml` 可访问。
+4. 开启 HTTPS，并让 `VITE_SITE_URL`、sitemap 域名、实际访问域名三者保持一致。
 
 ## 目录
 
@@ -145,7 +159,7 @@ src/components/ShopPage.tsx     Collection 页
 src/components/ProductPage.tsx  商品详情页
 src/components/SizeGuide.tsx    尺寸指南
 src/components/HelpPage.tsx     帮助中心
-src/components/Layout.tsx       页头、页脚、订阅
+src/components/Layout.tsx       页头、页脚
 src/components/ProductCard.tsx  商品卡片（Buy 直跳）
 src/components/BuyLink.tsx      统一 Buy 链接：有商品页直跳，无则 Coming soon
 src/components/ProductImage.tsx 配色裁切与四个商品视图
@@ -154,18 +168,17 @@ src/components/Graphics.tsx     定制字标、品牌印章
 public/brand/*.svg              字标、mailer、hangtag、woven label
 src/components/Faq.tsx          FAQ 折叠列表
 src/components/Modal.tsx        通用弹窗与搜索抽屉
-src/lib/newsletter.ts           订阅校验、localStorage 去重
 src/lib/seo.ts                  title/meta/canonical/JSON-LD 管理
 src/styles.css                  视觉系统与响应式样式
 shared/catalog.ts               商品、配色、容量与价格配置
-tests/                          纯逻辑单测（商品目录、订阅、TikTok Shop 链接）
+tests/                          纯逻辑单测（商品目录、TikTok Shop 链接）
 public/sitemap.xml              静态 sitemap（域名需手动替换）
 public/robots.txt               静态 robots.txt
 public/fonts/                   自托管 Switzer（Fontshare，ITF Free Font License）
 public/images/                  商品图；real/ 为 TikTok Shop 实拍，其余为概念图
 docs/assets/                    商品图 PNG 源文件（不参与构建）
 docs/references/                竞品截图与历史参考
-docs/qa/                        本轮验收截图与方向板
+docs/qa/                        验收截图与方向板
 ```
 
 ## 购买：Buy 直接跳 TikTok Shop
@@ -176,7 +189,7 @@ docs/qa/                        本轮验收截图与方向板
 - Quick view：选尺寸/颜色后点 `Buy on TikTok Shop`。
 - PDP：主按钮 + 移动端底部滚动条。
 - 页脚：`TikTok Shop`（店铺首页）。
-- 没有任何链接的占位商品显示 `Coming soon`，不会产生死链。
+- 尚未上架、没有链接的商品显示 `Coming soon`，不会产生死链。
 
 跳转细节：
 
@@ -191,23 +204,41 @@ docs/qa/                        本轮验收截图与方向板
 - `TIKTOK_SHOP_STORE_URL`：店铺页。当前为 `https://shop.tiktok.com/us/store/little-else/7494812022539388400`。
 - `TIKTOK_SHOP_PRODUCT_LINKS`：按商品 id 配置。字符串对所有颜色生效；按变体 id 的对象可以给每个颜色单独链接；留空则该商品显示 `Coming soon`。
 - 链接从 TikTok Shop 卖家后台 → 商品 → 分享/复制链接获取。`shop.tiktok.com/us/pdp/<slug>/<productId>` 与 `vt.tiktok.com` 短链都能用。
-- 当前 15L / 25L 共用同一个 TikTok Shop 商品页（规格在 TikTok Shop 内选）；Yoga Sock 与 One-Piece 是占位商品，没有链接，且标记为 hidden 暂不展示。
+- 当前 15L / 25L 共用同一个 TikTok Shop 商品页（规格在 TikTok Shop 内选）；Yoga Sock 与 One-Piece 尚未上架，没有链接，标记为 hidden。
 
-## 数据与订阅（无后端）
+## 数据（无后端）
 
 站点没有服务端：没有 API、没有数据库、没有 Node 运行时。商品直接来自 `shared/catalog.ts`，页面 import 后渲染；支付与履约仍在 TikTok Shop 完成。
 
-页脚订阅表单全部在浏览器里完成：`src/lib/newsletter.ts` 校验邮箱与同意勾选，把规范化后的地址写进 `localStorage`（键 `little-else:subscribers`）并去重。它不发请求、不发邮件、不上传任何数据；清空浏览器存储即可重置。浏览器禁用存储时，表单会给出对应提示。
+站点不收集用户数据：没有账号、没有表单提交、没有分析或埋点。页脚的邮件订阅暂未上线；需要收集邮箱时，接入邮件服务（Mailchimp、Buttondown、ConvertKit 等）并补好隐私政策后再加回表单。
 
-唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，上线前把占位域名 `littleelse.com` 换成真实域名。
+唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，部署前把 `littleelse.com` 换成正式域名。
 
-## 演示边界
+## 上线状态
 
-- 品牌名称、经营服饰与包袋、品类范围（午餐包、瑜伽袜、连体裤）来自用户资料。午餐包是真实商品数据；Yoga / One-pieces 是占位商品（占位图、假 SKU/价格），只为把 Shop 的商品卡和购买动线做完整，不代表真实库存。品牌语气、品牌页与产品页文案按“配饰品牌 / the little else is the point”的方向重写。
-- 商品主图、容量、尺寸、颜色与价格来自品牌 TikTok Shop 商品页（2026-11 抓取）；库存为演示数据；运费与税费以 TikTok Shop 结算页为准。首页、Story、Journal 的图已改用真实 campaign 图；Journal 不再使用午餐包 AI 商品图。包体材料、保温时长、食品接触安全等最终参数尚未确认，页面中以 “sample specification / to be confirmed” 标注。
-- 没有虚构的用户评价、媒体报道、销量或环保认证。信任来自产品信息、护理与退换说明、尺寸对比和透明的演示状态。
-- 站点不收款、不发货、不发订单邮件；支付、配送、退换都在 TikTok Shop 完成。订阅只写在本浏览器的 `localStorage`，不上传、不发送邮件。请使用虚构信息测试。
-- 实际营业前需补齐横版高清实拍、真实库存与参数，确认 TikTok Shop 各商品链接与价格一致，接入邮件与真实库存系统，确定税费、目标市场、配送与退货条款、正式隐私政策，并根据部署环境配置域名和 HTTPS。
+站点按正式站点标准构建，以下是与上线相关的状态和待办。
+
+**已就绪**
+
+- 全部路由、响应式布局、键盘可达性与基础无障碍检查通过。
+- 商品价格、容量、尺寸、颜色与 TikTok Shop 一致；Buy 直达 TikTok Shop，站内不收款、不发货、不发订单邮件。
+- 没有虚构的用户评价、媒体报道、销量或环保认证。
+- 站点不收集用户数据：没有账号、表单提交或埋点。
+- `dist/` 为纯静态产物，SPA fallback 与部署步骤见“部署”。
+
+**上线前必须处理**
+
+- **域名**：把 `public/sitemap.xml`、`public/robots.txt` 里的 `littleelse.com` 换成正式域名，并设置 `VITE_SITE_URL`。
+- **商品资料**：Yoga Sock 与 One-Piece 尚未上架；上架前补真实图片、SKU、价格和 TikTok Shop 链接。
+- **参数核对**：材料（Oxford 外层 / PEVA 内衬）、容量、尺寸与护理说明需与实物一致；保温时长和食品接触安全信息补齐后再对外承诺。
+- **价格同步**：TikTok Shop 改价时同步更新 `shared/catalog.ts`。
+
+**已知限制**
+
+- 纯客户端 SEO：不执行 JS 的爬虫只能读到 `index.html` 的默认 meta，各页 title/description 由前端更新。需要完整抓取时，可在构建期预渲染各路由。
+- 暂未提供邮件订阅；需要时接入邮件服务并补隐私政策。
+- 库存、运费、税费、优惠以 TikTok Shop 结算页为准，站内不重复展示。
+- 支付、配送、退换都在 TikTok Shop 完成。
 
 ## 字体与素材
 

@@ -157,13 +157,6 @@ export function QuickView({
           <p className="quick-view-ship">
             Payment, shipping and returns happen on TikTok Shop.
           </p>
-
-          {activeProduct.category !== "lunch-bags" ? (
-            <p className="quick-view-note">
-              Placeholder product. Image, SKU, price and sizing are sample data
-              for the collection preview.
-            </p>
-          ) : null}
         </div>
       </div>
     </dialog>

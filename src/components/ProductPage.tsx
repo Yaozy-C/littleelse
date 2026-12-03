@@ -211,10 +211,6 @@ export function ProductPage({
                     </div>
                   ))}
                 </dl>
-                <p className="accordion-note">
-                  Sample specifications. Final materials and hardware will be
-                  published before launch.
-                </p>
               </details>
               <details>
                 <summary>Care</summary>
@@ -234,8 +230,7 @@ export function ProductPage({
             </div>
 
             <p className="pdp-note">
-              Design preview. Concept imagery, sample materials and sample
-              prices. Payment happens on TikTok Shop.
+              Payment, delivery and returns happen on TikTok Shop.
             </p>
           </div>
         </div>
@@ -273,7 +268,7 @@ export function ProductPage({
         <div className="faq-intro">
           <p className="eyebrow">Questions</p>
           <h2 id="pdp-faq-title">Before it arrives.</h2>
-          <p>Cleaning, food safety and the limits of a preview store.</p>
+          <p>Cleaning, food safety and returns, answered.</p>
           <button className="text-link" onClick={() => onNav("/help")}>
             All help &amp; policies <ArrowRight size={15} />
           </button>

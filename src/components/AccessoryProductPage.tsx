@@ -91,32 +91,20 @@ export function AccessoryProductPage({
               <details open>
                 <summary>Details</summary>
                 <p>{product.story}</p>
-                <p className="accordion-note">
-                  Placeholder product. Image, material and sizing are sample
-                  data.
-                </p>
               </details>
               <details>
                 <summary>Care</summary>
                 <p>
                   Follow the care label. Cool wash, dry flat, do not tumble dry.
-                  Final care instructions will be published before launch.
                 </p>
               </details>
               <details>
                 <summary>Delivery &amp; returns</summary>
                 <p>
-                  Shipping, taxes and returns are handled in TikTok Shop. This
-                  is a collection preview, so nothing is charged here.
+                  Shipping, taxes and returns are handled in TikTok Shop.
                 </p>
               </details>
             </div>
-
-            <p className="pdp-note">
-              This is a collection preview. The Yoga Sock and One-Piece are
-              placeholder products until final samples are photographed and
-              specified.
-            </p>
           </div>
         </div>
       </div>

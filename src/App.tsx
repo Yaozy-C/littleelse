@@ -27,7 +27,7 @@ import { applySeo, siteUrl } from "./lib/seo";
 import { getJournalPost } from "./journal";
 import { brandSeo, lunchBagSeo } from "../shared/seo";
 
-type Panel = "search" | "preview" | null;
+type Panel = "search" | null;
 type Route = { name: RouteName; id?: string; color?: string; slug?: string };
 
 function parsePath(): Route {
@@ -348,7 +348,6 @@ export default function App() {
         onNav={navigate}
         onShop={goShop}
         onSearch={() => showPanel("search")}
-        onPreview={() => showPanel("preview")}
       />
 
       {quickView && (
@@ -392,38 +391,6 @@ export default function App() {
             {!searchResults.length && (
               <p>Nothing matched. Try a name, a colour, or “yoga”.</p>
             )}
-          </div>
-        </Modal>
-      )}
-
-      {panel === "preview" && (
-        <Modal title="About this preview" onClose={() => setPanel(null)}>
-          <div className="info-content">
-            <h3>A storefront in the making</h3>
-            <p>
-              Little Else makes useful objects for the hours in between. The
-              lunch bag is real product data; the Yoga Sock and One-Piece are
-              placeholder products. Images, names, dimensions, materials and
-              prices are demo data.
-            </p>
-            <h3>What is real</h3>
-            <p>
-              The design, the copy, the size logic and the shopping flow. Buy
-              buttons open the matching product on TikTok Shop; newsletter
-              sign-ups are saved in the local project database.
-            </p>
-            <h3>What is not</h3>
-            <p>
-              No payment, shipping, email, stock system or final material
-              specification is connected. The clothing category does not exist
-              yet. Use fictional details while testing.
-            </p>
-            <h3>Before launch</h3>
-            <p>
-              Replace concept imagery and sample specifications with real product
-              information, add the TikTok Shop links, connect email and stock,
-              and publish the final shipping, returns and privacy policies.
-            </p>
           </div>
         </Modal>
       )}

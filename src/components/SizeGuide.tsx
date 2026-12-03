@@ -124,10 +124,6 @@ export function SizeGuide({
             <li>Check the height against your lunchbox.</li>
             <li>If it is tight, size up. A half-empty bag packs badly.</li>
           </ol>
-          <p className="measure-note">
-            Sample dimensions for this preview. Final measurements will be
-            confirmed with production.
-          </p>
         </div>
         <div className="measure-visual" data-reveal data-reveal-delay="90">
           <MeasureDiagram />

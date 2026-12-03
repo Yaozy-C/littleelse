@@ -1,10 +1,5 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
-import {
-  browserStorage,
-  saveSubscriber,
-  validateSubscription,
-} from "../lib/newsletter";
 import { Wordmark } from "./Graphics";
 import { tiktokStoreLink, withTikTokTracking } from "../../shared/tiktok-shop";
 
@@ -111,30 +106,12 @@ export function Footer({
   onNav,
   onShop,
   onSearch,
-  onPreview,
 }: {
   onNav: (path: string) => void;
   onShop: () => void;
   onSearch: () => void;
-  onPreview: () => void;
 }) {
-  const [state, setState] = useState({ message: "", error: false });
   const store = tiktokStoreLink();
-  function subscribe(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const email = String(values.get("email") || "");
-    const consent = values.get("consent") === "on";
-    const invalid = validateSubscription(email, consent);
-    if (invalid) {
-      setState({ message: invalid, error: true });
-      return;
-    }
-    const result = saveSubscriber(email, browserStorage());
-    setState({ message: result.message, error: false });
-    form.reset();
-  }
   return (
     <footer className="site-footer" data-reveal-group>
       <div className="footer-top">
@@ -146,35 +123,24 @@ export function Footer({
             one-pieces — the collection is growing.
           </p>
         </div>
-        <div className="footer-letter" data-reveal>
-          <p className="footer-label">The Little Letter</p>
-          <p className="footer-letter-copy">
-            New colours, small batches, and the occasional note from the studio.
+        <div className="footer-contact" data-reveal>
+          <p className="footer-label">Contact</p>
+          <p className="footer-contact-copy">
+            Questions about an order, a size or a return? Write to us.
           </p>
-          <form onSubmit={subscribe}>
-            <div className="footer-email">
-              <label className="sr-only" htmlFor="footer-email">
-                Your email address
-              </label>
-              <input
-                id="footer-email"
-                name="email"
-                type="email"
-                placeholder="Email address"
-                required
-                maxLength={254}
-              />
-              <button>Subscribe</button>
-            </div>
-            <label className="footer-consent">
-              <input type="checkbox" name="consent" required />I agree to receive
-              occasional news from Little Else.
-            </label>
-            <p className={`footer-message ${state.error ? "error" : ""}`} aria-live="polite">
-              {state.message ||
-                "Preview: sign-ups are saved in this browser. No emails are sent."}
-            </p>
-          </form>
+          <a className="footer-contact-link" href="mailto:hello@littleelse.com">
+            hello@littleelse.com
+          </a>
+          {store ? (
+            <a
+              className="footer-contact-link"
+              href={withTikTokTracking(store, "footer")}
+              target="_blank"
+              rel="noopener"
+            >
+              TikTok Shop ↗
+            </a>
+          ) : null}
         </div>
       </div>
       <div className="footer-bottom" data-reveal>
@@ -205,7 +171,7 @@ export function Footer({
             <h3>About</h3>
             <button onClick={() => onNav("/story")}>Our story</button>
             <button onClick={onShop}>The collection</button>
-            <button onClick={onPreview}>Preview details</button>
+            <button onClick={() => onNav("/journal")}>Journal</button>
           </div>
         </div>
         <div className="footer-legal">

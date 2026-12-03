@@ -188,11 +188,11 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
           <div className="seo-materials">
             <div>
               <span>Outer</span>
-              <p>Oxford fabric. Sample specification.</p>
+              <p>Oxford fabric.</p>
             </div>
             <div>
               <span>Lining</span>
-              <p>Leak-proof PEVA lining, wipe clean. Final composition to be confirmed.</p>
+              <p>Leak-proof PEVA lining, wipe clean.</p>
             </div>
             <div>
               <span>Strap &amp; pockets</span>
