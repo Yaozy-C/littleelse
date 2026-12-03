@@ -122,6 +122,49 @@ export const lunchBagFaqs: SeoFaq[] = [
   },
 ];
 
+export const workLunchBagFaqs: SeoFaq[] = [
+  {
+    question: "What size lunch bag do I need for a 12-hour shift?",
+    answer:
+      "The 25L. It holds two lunchboxes, a one-litre bottle in the side mesh pocket and fruit, and the utensil straps keep a fork in the front pocket. The 15L is for one meal and a drink; it is the better bag for a commute and a desk day.",
+  },
+  {
+    question: "Will the 15L fit a lunchbox and a one-litre bottle?",
+    answer:
+      "The lunchbox, yes; the one-litre bottle, no. The 15L side pocket is sized for a 500 ml bottle. If a litre of water is part of the day, take the 25L.",
+  },
+  {
+    question: "Is it leak-proof enough to carry to work?",
+    answer:
+      "The PEVA lining is leak-proof for everyday spills and condensation. The zip is not a sealed cooler lid, so keep the bag upright and carry loose liquids in their own bottle.",
+  },
+  {
+    question: "Can I put it in the office fridge?",
+    answer:
+      "Yes. Wipe the outside dry before it goes back into your bag, and empty it at the end of the day rather than leaving a container inside.",
+  },
+  {
+    question: "How do I clean it at work?",
+    answer:
+      "A damp cloth and mild soap are enough for most days. Wipe the lining, get into the corners and along the zip, then leave the bag open to air dry. Do not machine wash, bleach or tumble dry.",
+  },
+  {
+    question: "Does it keep food cold all day?",
+    answer:
+      "It slows the change in temperature; it does not stop it. We don't publish a fixed hour count because the answer depends on the food's starting temperature, how full the bag is, the room and whether there is an ice pack. For a twelve-hour shift, pack cold food cold and treat the ice pack as part of the lunch.",
+  },
+  {
+    question: "Will it fit in a work tote or a backpack?",
+    answer:
+      "The 15L is 30 × 22 × 23 cm and the 25L is 35 × 28 × 28 cm, measured outside with the handles down. Check those numbers against the bag you carry; the 15L is the one that disappears into a tote, the 25L is happier on its own strap.",
+  },
+  {
+    question: "Is it machine washable?",
+    answer:
+      "No. Wipe the PEVA lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open. Machine washing can distort the insulated body and the structured base.",
+  },
+];
+
 export const tiktokShopFaqs: SeoFaq[] = [
   {
     question: "Is Little Else on TikTok Shop?",
@@ -354,6 +397,54 @@ export function lunchBagSeo(site: string) {
   };
 }
 
+export function workLunchBagSeo(site: string) {
+  const url = abs(site, "/lunch-bag-for-work");
+  const description =
+    "A work lunch bag in 15L and 25L: leak-proof PEVA lining, wipe-clean inside, removable strap. For the commute, the desk day and the 12-hour shift.";
+  return {
+    title: "Lunch Bag for Work: 15L & 25L, Leak-Proof | Little Else",
+    description,
+    canonical: url,
+    image: abs(site, "/images/og-lunch-bag.jpg"),
+    type: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": url,
+          url,
+          name: "Lunch bag for work",
+          description,
+          about: {
+            "@type": "Thing",
+            name: "Lunch bag for work, commutes and 12-hour shifts",
+          },
+          inLanguage: "en-US",
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntity: workLunchBagFaqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs(site, "/") },
+            { "@type": "ListItem", position: 2, name: "Shop", item: abs(site, "/shop") },
+            { "@type": "ListItem", position: 3, name: "Lunch bag for work", item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
 export function tiktokShopSeo(site: string) {
   const url = abs(site, "/tiktok-shop");
   const lunchProducts = sortProducts(
@@ -418,4 +509,4 @@ export function tiktokShopSeo(site: string) {
   };
 }
 
-export const seoPages = ["/little-else", "/lunch-bag", "/tiktok-shop"];
+export const seoPages = ["/little-else", "/lunch-bag", "/lunch-bag-for-work", "/tiktok-shop"];

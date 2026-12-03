@@ -525,6 +525,8 @@ Yoga / One-pieces 上架前只做词储备，不建页、不进 sitemap。
 
 ## 5. 落点：一个 hub + 六篇 Journal + 七处改造
 
+> 2026-12 已落地的第一部分：`/lunch-bag-for-work` 页面、路由、`WebPage + FAQPage + BreadcrumbList` schema、页脚与 `/lunch-bag` 内链、sitemap、15L / 25L PDP 场景文案、`/sizes` title，以及 SEO 回归测试。Journal 六篇仍待写。
+
 ### 5.1 新页面 `/lunch-bag-for-work`（唯一新增的商业页）
 
 为什么只建一个：`lunch bag for work` 是这簇里唯一有足够宽度的主词；护士、教师、工地、司机这些职业词放在同一页的分节里，比 8 个薄页面更安全，也更像品牌会写的东西（薄页面是 doorway page 的高危区）。

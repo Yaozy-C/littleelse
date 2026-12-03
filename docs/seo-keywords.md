@@ -82,6 +82,7 @@
 | 页面 | 主词 | 支撑词 | Title（已上线） |
 | --- | --- | --- | --- |
 | `/lunch-bag` | insulated lunch bag | 保温、15L / 25L、durable、wipe clean、leak-proof、PEVA | `Insulated Lunch Bag 15L & 25L \| Cold, Wipe-Clean, Durable` |
+| `/lunch-bag-for-work` | lunch bag for work | commute、desk day、12-hour shift、night shift、nurse、teacher、construction | `Lunch Bag for Work: 15L & 25L, Leak-Proof \| Little Else` |
 | `/little-else` | little else | little else lunch bag、品牌实体 | `Little Else \| Insulated Lunch Bags, 15L & 25L` |
 | `/shop` | insulated lunch bag | 15L / 25L、3 colours | `Shop Insulated Lunch Bags, 15L & 25L — Little Else` |
 | `/shop/lunch-bag-15l` | 15L insulated lunch bag | PEVA、strap、pockets | `15L Insulated Lunch Bag \| Little Else` |

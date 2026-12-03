@@ -41,6 +41,7 @@
 | `/` | **Landing**：分栏品牌 hero（钴蓝字标 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out（四个极短标签）；不放长文案、商品规格或商品卡 |
 | `/little-else` | **品牌 SEO 页**：Little Else 是什么、为什么做午餐包、品牌标准、包装、FAQ、站内互链 |
 | `/lunch-bag` | **午餐包 SEO 页**：保温原理与冰袋用法、15L / 25L 容量对比、装得下什么、耐用结构、PEVA 内衬四步清洁、FAQ、Product/FAQ/Breadcrumb schema |
+| `/lunch-bag-for-work` | **工作场景页**：通勤 / 办公桌 / 12 小时班 / 夜班 / 职业清单（护士、教师、工地、司机）/ 能力边界、8 条 FAQ、WebPage + FAQPage + BreadcrumbList schema |
 | `/tiktok-shop` | **TikTok Shop 落地页**：美国官方店入口、15L / 25L listing、How to buy、站内与 TikTok Shop 分工、Find us、FAQ、WebPage/ItemList/FAQ/Breadcrumb schema |
 | `/story` | **品牌页**：Our story masthead、女性 campaign 图 + manifesto、三个品牌原则、全幅静物、工作室手记、包装、What we leave out、品牌 CTA；没有商品网格、产品特写或价格 |
 | `/journal` | **Field notes**：Editorial masthead + lead story + 两条 notes；What we leave out / Why a lunch bag / One piece, one decision；`/journal/:slug` 为单篇 |
@@ -59,6 +60,7 @@
 /shop/:id            单品详情
 /little-else         品牌 SEO 页
 /lunch-bag           午餐包 SEO 页
+/lunch-bag-for-work  工作场景页（通勤 / 办公桌 / 12 小时班）
 /tiktok-shop         TikTok Shop 落地页（US）
 /story               品牌页
 /journal             Field notes 列表
@@ -71,8 +73,8 @@
 
 ## SEO
 
-- `/little-else`、`/lunch-bag` 与 `/tiktok-shop` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。`/tiktok-shop` 是 TikTok Shop 购买落地页，不复述午餐包规格。
-- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
+- `/little-else`、`/lunch-bag`、`/lunch-bag-for-work` 与 `/tiktok-shop` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。`/lunch-bag-for-work` 只收工作/轮班场景，不复述 `/lunch-bag` 的保温与清洁全文；`/tiktok-shop` 是 TikTok Shop 购买落地页，不复述午餐包规格。
+- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；工作场景页 WebPage + FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
 - 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
 - `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。当前正式域名为 `littleelse.club`；sitemap / robots 已按它写死，`VITE_SITE_URL` 也应为 `https://littleelse.club`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`；284 词的扩展库、场景词矩阵与新增页面计划见 `docs/keyword-expansion.md`。
@@ -193,6 +195,7 @@ shared/seo.ts                   SEO meta、FAQ、JSON-LD、页面 schema
 src/components/HomePage.tsx     Landing 首页
 src/components/BrandSeoPage.tsx 品牌 SEO 页 `/little-else`
 src/components/LunchBagSeoPage.tsx 午餐包 SEO 页 `/lunch-bag`
+src/components/WorkLunchBagSeoPage.tsx 工作场景页 `/lunch-bag-for-work`
 src/components/BrandPage.tsx    品牌页 `/story`
 src/components/JournalPage.tsx  Journal 列表
 src/components/JournalPostPage.tsx Journal 单篇

@@ -21,12 +21,13 @@ import { QuickView } from "./components/QuickView";
 import { SizeGuide } from "./components/SizeGuide";
 import { HelpPage } from "./components/HelpPage";
 import { LunchBagSeoPage } from "./components/LunchBagSeoPage";
+import { WorkLunchBagSeoPage } from "./components/WorkLunchBagSeoPage";
 import { TikTokShopPage } from "./components/TikTokShopPage";
 import { Footer, Header, type RouteName } from "./components/Layout";
 import { useMotionSystem } from "./lib/motion";
 import { applySeo, siteUrl } from "./lib/seo";
 import { getJournalPost } from "./journal";
-import { brandSeo, lunchBagSeo, tiktokShopSeo } from "../shared/seo";
+import { brandSeo, lunchBagSeo, tiktokShopSeo, workLunchBagSeo } from "../shared/seo";
 
 type Panel = "search" | null;
 type Route = { name: RouteName; id?: string; color?: string; slug?: string };
@@ -51,6 +52,7 @@ function parsePath(): Route {
   }
   if (path === "/little-else") return { name: "brand-seo" };
   if (path === "/lunch-bag") return { name: "lunch-bag" };
+  if (path === "/lunch-bag-for-work") return { name: "work-lunch-bag" };
   if (path === "/tiktok-shop") return { name: "tiktok-shop" };
   if (path.startsWith("/journal/")) {
     return { name: "journal", slug: path.slice("/journal/".length) };
@@ -132,6 +134,10 @@ export default function App() {
       applySeo(lunchBagSeo(site));
       return;
     }
+    if (route.name === "work-lunch-bag") {
+      applySeo(workLunchBagSeo(site));
+      return;
+    }
     if (route.name === "tiktok-shop") {
       applySeo(tiktokShopSeo(site));
       return;
@@ -192,9 +198,9 @@ export default function App() {
         path: "/shop",
       },
       sizes: {
-        title: "15L vs 25L Lunch Bag: Size Guide — Little Else",
+        title: "15L vs 25L Lunch Bag: Work, Gym & Travel — Little Else",
         description:
-          "Compare the 15L and 25L Little Else insulated lunch bag: capacity, dimensions, what fits, PEVA lining and how to choose.",
+          "Compare the 15L and 25L Little Else lunch bag for work, the gym and travel: capacity, dimensions, what fits in each, and the PEVA lining.",
         path: "/sizes",
       },
       help: {
@@ -255,7 +261,11 @@ export default function App() {
   }
 
   const currentNav: RouteName =
-    route.name === "product" || route.name === "tiktok-shop" ? "shop" : route.name;
+    route.name === "product" ||
+    route.name === "tiktok-shop" ||
+    route.name === "work-lunch-bag"
+      ? "shop"
+      : route.name;
   const routeKey = [route.name, route.id, route.slug].filter(Boolean).join(":");
 
   return (
@@ -318,6 +328,12 @@ export default function App() {
           products={products}
           onShop={goShop}
           onOpen={openProduct}
+          onNav={navigate}
+        />
+      ) : route.name === "work-lunch-bag" ? (
+        <WorkLunchBagSeoPage
+          products={products}
+          onShop={goShop}
           onNav={navigate}
         />
       ) : route.name === "tiktok-shop" ? (

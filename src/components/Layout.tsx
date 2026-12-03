@@ -4,7 +4,18 @@ import { Wordmark } from "./Graphics";
 import { TikTokProfileLink } from "./TikTokProfileLink";
 import { tiktokStoreLink, withTikTokTracking } from "../../shared/tiktok-shop";
 
-export type RouteName = "home" | "story" | "brand-seo" | "journal" | "shop" | "lunch-bag" | "tiktok-shop" | "product" | "sizes" | "help";
+export type RouteName =
+  | "home"
+  | "story"
+  | "brand-seo"
+  | "journal"
+  | "shop"
+  | "lunch-bag"
+  | "work-lunch-bag"
+  | "tiktok-shop"
+  | "product"
+  | "sizes"
+  | "help";
 
 const navItems: { label: string; path: string; name: RouteName }[] = [
   { label: "Shop", path: "/shop", name: "shop" },
@@ -153,6 +164,7 @@ export function Footer({
             <h3>Shop</h3>
             <button onClick={onShop}>The collection</button>
             <button onClick={() => onNav("/lunch-bag")}>Lunch bag guide</button>
+            <button onClick={() => onNav("/lunch-bag-for-work")}>Work lunch bag</button>
             <button onClick={() => onNav("/tiktok-shop")}>TikTok Shop guide</button>
             <button onClick={() => onNav("/sizes")}>Size guide</button>
             {store ? (

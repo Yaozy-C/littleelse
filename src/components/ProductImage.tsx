@@ -6,7 +6,7 @@ const viewAlt: Record<ProductView, string> = {
   front: "front view",
   open: "open, packed with lunch",
   pocket: "front pocket and side mesh pocket",
-  inuse: "carried over the shoulder",
+  inuse: "carried by the handle on the way to work",
 };
 
 export function ProductImage({

@@ -164,6 +164,13 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
             </SeoLink>
             .
           </p>
+          <p className="seo-caption">
+            Packing for a 12-hour shift, a desk day or a night shift?{" "}
+            <SeoLink href="/lunch-bag-for-work" onNav={onNav}>
+              The work lunch bag guide
+            </SeoLink>{" "}
+            goes through both sizes, the commute and the long day.
+          </p>
         </section>
 
         <section className="seo-section" aria-labelledby="lunch-fit">

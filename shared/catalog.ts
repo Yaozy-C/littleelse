@@ -84,7 +84,7 @@ export const lunchBags: Product[] = [
     category: "lunch-bags",
     subtitle: "The everyday size.",
     description:
-      "A 15-litre insulated lunch bag with a leak-proof PEVA lining, a removable shoulder strap and a front zip pocket. Fits a lunchbox, a drink and snacks, and stays small enough for a commute.",
+      "A 15-litre insulated lunch bag with a leak-proof PEVA lining, a removable shoulder strap and a front zip pocket. Fits a lunchbox, a drink and snacks, and stays small enough for a commute or a desk day.",
     story:
       "We started with the 15-litre because it had to do the most: a packed lunch, a desk day, a train, a school run. Oxford fabric outside, PEVA inside, a wide zip that opens flat and a strap you can take off when you would rather carry it by the handles.",
     dimensions: "30 × 22 × 23 cm",
@@ -97,7 +97,7 @@ export const lunchBags: Product[] = [
       "Cutlery and a phone in the front pocket",
       "An ice pack, if the day is long",
     ],
-    bestFor: "The office, the commute, the school run.",
+    bestFor: "The office, the commute, the desk day, the school run.",
     variants: [
       { ...baseVariants[0], stock: 1, price: 1586 },
       { ...baseVariants[1], stock: 4, price: 1337 },
@@ -119,7 +119,7 @@ export const lunchBags: Product[] = [
     category: "lunch-bags",
     subtitle: "For the long day.",
     description:
-      "The 25-litre insulated lunch bag: two lunchboxes, a one-litre bottle and a full day of meals, with the same leak-proof PEVA lining, removable shoulder strap and front pocket — plus utensil straps the 15L does not have.",
+      "The 25-litre insulated lunch bag: two lunchboxes, a one-litre bottle and a full day of meals. Made for a 12-hour shift, a double or a picnic, with the same leak-proof PEVA lining, removable shoulder strap and front pocket — plus utensil straps the 15L does not have.",
     story:
       "We made the 25-litre after watching someone balance two containers, a bottle and a bag of grapes on one arm. The same Oxford shell and PEVA lining, a wider base that stays put on the counter, and utensil straps inside the front pocket for the days you remember a fork.",
     dimensions: "35 × 28 × 28 cm",
@@ -132,7 +132,7 @@ export const lunchBags: Product[] = [
       "Utensil straps inside the front pocket",
       "An ice pack, for a long shift",
     ],
-    bestFor: "Double shifts, picnics, packing for two.",
+    bestFor: "12-hour shifts, night shifts, picnics, packing for two.",
     variants: [
       { ...baseVariants[0], stock: 9, price: 1699 },
       { ...baseVariants[1], stock: 17, price: 1359 },
