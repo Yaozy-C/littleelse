@@ -21,6 +21,11 @@
 
 export type TikTokLinkEntry = string | Record<string, string>;
 
+/** Official TikTok account, linked from the footer and the TikTok Shop page. */
+export const TIKTOK_PROFILE_HANDLE = "@littleelse.official";
+export const TIKTOK_PROFILE_URL =
+  "https://www.tiktok.com/@littleelse.official";
+
 /** Storefront link, shown in the site footer. */
 export const TIKTOK_SHOP_STORE_URL =
   "https://shop.tiktok.com/us/store/little-else/7494812022539388400";
@@ -74,6 +79,10 @@ export function tiktokProductLink(
 
 export function tiktokStoreLink(): string | null {
   return normalizeShopLink(TIKTOK_SHOP_STORE_URL);
+}
+
+export function tiktokProfileLink(): string | null {
+  return normalizeShopLink(TIKTOK_PROFILE_URL);
 }
 
 const TRACKED_HOSTS = new Set(["shop.tiktok.com", "www.tiktok.com"]);

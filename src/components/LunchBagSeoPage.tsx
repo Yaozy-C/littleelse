@@ -4,6 +4,7 @@ import { lunchBagFaqs } from "../../shared/seo";
 import { FaqList } from "./Faq";
 import { ProductImage } from "./ProductImage";
 import { SeoLink } from "./SeoLink";
+import { TikTokProfileLink } from "./TikTokProfileLink";
 
 type Props = {
   products: Product[];
@@ -364,6 +365,10 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
             <SeoLink href="/tiktok-shop" onNav={onNav}>
               See how TikTok Shop works
             </SeoLink>
+            . New videos are on{" "}
+            <TikTokProfileLink className="inline-link" campaign="lunch-bag-seo">
+              @littleelse.official
+            </TikTokProfileLink>
             .
           </p>
         </section>

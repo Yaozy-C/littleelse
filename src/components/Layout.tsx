@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { Wordmark } from "./Graphics";
+import { TikTokProfileLink } from "./TikTokProfileLink";
 import { tiktokStoreLink, withTikTokTracking } from "../../shared/tiktok-shop";
 
 export type RouteName = "home" | "story" | "brand-seo" | "journal" | "shop" | "lunch-bag" | "tiktok-shop" | "product" | "sizes" | "help";
@@ -141,6 +142,9 @@ export function Footer({
               TikTok Shop ↗
             </a>
           ) : null}
+          <TikTokProfileLink className="footer-contact-link" campaign="footer">
+            Follow on TikTok ↗
+          </TikTokProfileLink>
         </div>
       </div>
       <div className="footer-bottom" data-reveal>

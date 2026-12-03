@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { brandFaqs } from "../../shared/seo";
 import { BrandSeal } from "./Graphics";
 import { FaqList } from "./Faq";
+import { TikTokProfileLink } from "./TikTokProfileLink";
 
 export function BrandSeoPage({
   onShop,
@@ -62,6 +63,13 @@ export function BrandSeoPage({
               The name is the idea. The main thing gets you through the day; the
               little else makes it yours. A colour, a shape, a bag you pick up
               without thinking. That is the part we design for.
+            </p>
+            <p>
+              Follow{" "}
+              <TikTokProfileLink className="inline-link" campaign="brand-seo">
+                @littleelse.official
+              </TikTokProfileLink>{" "}
+              on TikTok for new objects and the hours in between.
             </p>
           </div>
         </section>

@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  TIKTOK_PROFILE_URL,
   TIKTOK_SHOP_STORE_URL,
   resolveShopEntry,
   tiktokProductLink,
+  tiktokProfileLink,
   withTikTokTracking,
 } from "../shared/tiktok-shop.ts";
 
@@ -56,4 +58,9 @@ test("tracking params are added to shop links only", () => {
   assert.equal(tracked.searchParams.get("utm_campaign"), "shop");
   const short = "https://vt.tiktok.com/ZSabc/";
   assert.equal(withTikTokTracking(short, "shop"), short);
+});
+
+test("the official TikTok profile is configured", () => {
+  assert.equal(tiktokProfileLink(), "https://www.tiktok.com/@littleelse.official");
+  assert.equal(TIKTOK_PROFILE_URL, "https://www.tiktok.com/@littleelse.official");
 });

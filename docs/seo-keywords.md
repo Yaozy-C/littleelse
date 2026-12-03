@@ -140,7 +140,7 @@
 
 - Google Search Console 提交 `sitemap.xml`，观察 `/lunch-bag` 的 query 里是否出现 `15l`、`peva`、`cold`、`wipe clean`、`durable`。
 - TikTok 商品标题与站内 title 用同一套词，例如：`Insulated Lunch Bag 15L & 25L — Cold, Wipe-Clean, Durable — Little Else`。
-- TikTok 主页/店铺简介放站点链接，锚文本用品牌词，建立 `little else` 实体。
+- TikTok 主页/店铺简介放站点链接，锚文本用品牌词，建立 `little else` 实体；站内页脚、`/tiktok-shop`、`/lunch-bag`、`/little-else` 出站到 `@littleelse.official`，形成双向关联。
 
 **60 天**
 
@@ -175,6 +175,8 @@
 **主词：`Little Else TikTok Shop`**（品牌 + 平台，导航 / 交易意图）
 **次词：**`Little Else lunch bag TikTok Shop`、`TikTok Shop lunch bag`、`insulated lunch bag TikTok Shop`、`Little Else official TikTok Shop`
 **补充：**`buy Little Else lunch bag`、`Little Else lunch bag US`
+
+官方账号 `@littleelse.official` 作为品牌实体的一部分：页脚、`/tiktok-shop`、`/lunch-bag`、`/little-else` 都出站到它；Organization schema 的 `sameAs` 同时收 TikTok Shop 店铺和这个账号。
 
 不把 `TikTok Shop lunch bag` 当 H1 / title 主词，也不做 `viral lunch bag`、`TikTok made me buy it lunch bag`：
 
@@ -217,3 +219,7 @@ TikTok Shop 的搜索是**站内搜索**，主要看 listing 的标题、属性�
 `Insulated Lunch Bag 15L & 25L — Leak-Proof PEVA Lining, Wipe Clean, Removable Strap, Black Grey Navy`
 
 属性尽量填全：容量 15L / 25L、材质 Oxford / PEVA、特性 leak-proof / wipe clean、场景 commuter / work / picnic。不要为了覆盖 `viral` 在标题里写没有依据的词。
+
+---
+
+> 扩展词库（284 词，按品牌 / 品类 / 容量 / 材质 / 场景 / 人群 / 痛点 / 容器 / 礼物 / 对比分簇）与场景页计划见 `docs/keyword-expansion.md`。

@@ -10,6 +10,7 @@ import { BuyLink } from "./BuyLink";
 import { FaqList } from "./Faq";
 import { ProductImage } from "./ProductImage";
 import { SeoLink } from "./SeoLink";
+import { TikTokProfileLink } from "./TikTokProfileLink";
 
 type Props = {
   products: Product[];
@@ -56,7 +57,12 @@ export function TikTokShopPage({ products, onNav }: Props) {
             </div>
             <p className="seo-caption">
               Official store: Little Else. The price, any offer and the delivery
-              estimate for your address are shown in TikTok Shop at checkout.
+              estimate for your address are shown in TikTok Shop at checkout. New
+              videos are on{" "}
+              <TikTokProfileLink className="inline-link" campaign="tiktok-shop-page">
+                @littleelse.official
+              </TikTokProfileLink>
+              .
             </p>
           </div>
           <figure className="seo-hero-figure" data-reveal="media" data-reveal-delay="90">
@@ -240,6 +246,9 @@ export function TikTokShopPage({ products, onNav }: Props) {
             <SeoLink href="/lunch-bag" onNav={onNav}>
               Lunch bag guide <ArrowRight size={14} />
             </SeoLink>
+            <TikTokProfileLink className="text-link" campaign="tiktok-shop-page">
+              Follow on TikTok <ExternalLink size={13} aria-hidden="true" />
+            </TikTokProfileLink>
           </div>
         </section>
 

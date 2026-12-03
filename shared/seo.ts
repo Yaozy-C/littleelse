@@ -1,5 +1,5 @@
 import { fromPrice, sortProducts, products } from "./catalog";
-import { TIKTOK_SHOP_STORE_URL } from "./tiktok-shop";
+import { TIKTOK_PROFILE_URL, TIKTOK_SHOP_STORE_URL } from "./tiktok-shop";
 
 export type SeoFaq = { question: string; answer: string };
 
@@ -184,7 +184,7 @@ export function brandSeo(site: string) {
           alternateName: "little else",
           url: base(site),
           logo: abs(site, "/brand/wordmark-dark.svg"),
-          sameAs: [TIKTOK_SHOP_STORE_URL],
+          sameAs: [TIKTOK_SHOP_STORE_URL, TIKTOK_PROFILE_URL],
           slogan: "The little else is the point.",
           description:
             "An accessories label for the hours in between. The insulated lunch bag comes in 15L and 25L, with a leak-proof PEVA lining and three colours.",
@@ -377,6 +377,7 @@ export function tiktokShopSeo(site: string) {
           name: "Little Else on TikTok Shop",
           description,
           about: { "@type": "Thing", name: "Little Else insulated lunch bag" },
+          sameAs: [TIKTOK_SHOP_STORE_URL, TIKTOK_PROFILE_URL],
           inLanguage: "en-US",
         },
         {

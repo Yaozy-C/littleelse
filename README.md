@@ -75,7 +75,7 @@
 - 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
 - 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
 - `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。当前正式域名为 `littleelse.club`；sitemap / robots 已按它写死，`VITE_SITE_URL` 也应为 `https://littleelse.club`。
-- 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`。
+- 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`；284 词的扩展库、场景词矩阵与新增页面计划见 `docs/keyword-expansion.md`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
 SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jpg`、`docs/qa/desktop-tiktok-shop.jpg`；TikTok Shop 页另有 `docs/qa/desktop-tiktok-shop-full.jpg` 与 `docs/qa/mobile-tiktok-shop.jpg`。
@@ -247,6 +247,7 @@ docs/qa/                        验收截图与方向板
 配置集中在 `shared/tiktok-shop.ts`：
 
 - `TIKTOK_SHOP_STORE_URL`：店铺页。当前为 `https://shop.tiktok.com/us/store/little-else/7494812022539388400`。
+- `TIKTOK_PROFILE_URL` / `TIKTOK_PROFILE_HANDLE`：官方 TikTok 账号，当前为 `https://www.tiktok.com/@littleelse.official`。页脚、`/tiktok-shop`、`/little-else` 通过 `TikTokProfileLink` 外链（`rel="me"`），桌面新标签打开、手机端唤起 App。
 - `TIKTOK_SHOP_PRODUCT_LINKS`：按商品 id 配置。字符串对所有颜色生效；按变体 id 的对象可以给每个颜色单独链接；留空则该商品显示 `Coming soon`。
 - 链接从 TikTok Shop 卖家后台 → 商品 → 分享/复制链接获取。`shop.tiktok.com/us/pdp/<slug>/<productId>` 与 `vt.tiktok.com` 短链都能用。
 - 当前 15L / 25L 共用同一个 TikTok Shop 商品页（规格在 TikTok Shop 内选）；Yoga Sock 与 One-Piece 尚未上架，没有链接，标记为 hidden。
