@@ -1,15 +1,15 @@
 # SEO 关键词地图 — Little Else 午餐包
 
-> 范围：站内 `/lunch-bag`（品类落地页）与 `/little-else`（品牌落地页）。
+> 范围：站内 `/lunch-bag`（品类落地页）、`/little-else`（品牌落地页）与 `/tiktok-shop`（TikTok Shop 购买落地页）。
 > 真实商品事实（取自品牌 TikTok Shop 商品页）：**15L / 25L、Black / Grey / Navy 三色、防漏 PEVA 内衬、Oxford 布、可拆可调肩带、前袋 + 网袋，$13.37–$16.99**。
 > 市场语言：美国英语（TikTok Shop US 为主要成交场）。
 
 ## 0. 结论先行
 
 1. **品牌词和品类词分开打，不要挤在同一页。** 品牌页收 `little else` 相关导航词，午餐包页收 `insulated lunch bag` 相关商业词；两页互相内链，避免自己抢自己的排名。
-2. **品类主词是 `insulated lunch bag`，靠四个限定词切走长尾**：容量（15L / 25L）、材质（PEVA / Oxford）、卖点（leak-proof）、结构（removable strap / pockets）。
+2. **品类主词是 `insulated lunch bag`，按四个购买决策切长尾**：保温（cold / warm）、容量（15L / 25L）、耐用（Oxford / structured base）、易清洗（wipe clean / PEVA），再叠材质（PEVA / Oxford）与结构（removable strap / pockets）。
 3. **品牌词搜索量很小，但必须占位。** 它的价值不是流量，是让从 TikTok 过来的用户搜 `little else` 时看到一致的品牌实体（Organization schema + 统一命名 + 店铺外链），而不是竞品或空白 SERP。
-4. **只写商品页已经确认的参数**：防漏 PEVA 内衬、15L/25L、三色、可拆肩带、口袋。固定保温小时数、认证、评价仍未确认，不写。
+4. **只写商品页已经确认的参数**：防漏 PEVA 内衬、15L/25L、三色、可拆肩带、口袋。固定保温小时数、耐磨测试、保修年限、认证、评价仍未确认，不写；保温与耐用只讲结构原理和使用方法，不编数字。
 
 ## 1. 关键词分层
 
@@ -62,26 +62,56 @@
 - `can you put an ice pack in a lunch bag`
 - `does an insulated lunch bag keep food cold all day`（回答要保守）
 
+### 1.3 四类卖点关键词（本轮新增）
+
+用户买午餐包时实际在比较的四件事，分别对应 `/lunch-bag` 的一个 H2、FAQ 和 schema `additionalProperty`：
+
+| 卖点 | 目标搜索词 | 页面落点 | 事实边界 |
+| --- | --- | --- | --- |
+| 保温 | `insulated lunch bag keep food cold`、`how long does an insulated lunch bag stay cold`、`warm lunch bag`、`hot food lunch bag` | H2 `How an insulated lunch bag keeps food cold — or warm.`；FAQ 3 条；`Insulation` 属性 | 只说“减缓温度变化”；不写固定小时数，不建议长时间存放熟食 |
+| 容量 | `15l lunch bag`、`25l lunch bag`、`how many litres should a lunch bag be`、`what fits in a 15l lunch bag` | H2 `15L or 25L: which lunch bag capacity do you need?` + `What fits in a 15L or 25L lunch bag?`；容量表；FAQ 4 条 | 只写 15L / 25L、尺寸、装载清单 |
+| 耐用 | `durable lunch bag`、`lunch bag that lasts`、`oxford lunch bag` | H2 `Is the lunch bag durable enough for every day?`；材质表；FAQ 1 条；`Durability` 属性 | 只讲 Oxford 布、结构底座、宽拉链、PEVA 内衬；不写耐磨等级、保修 |
+| 易清洗 | `wipe clean lunch bag`、`how to clean an insulated lunch bag`、`how to clean peva lining`、`lunch bag smell`、`can you wash a lunch bag` | H2 `How to clean an insulated lunch bag.` + 四步清洁；FAQ 3 条；`Cleaning` 属性 | 只写湿布 + 温和皂、手洗、阴干；明确不可机洗 / 漂白 / 烘干 |
+
+> 保温与耐用是本轮最容易“写过头”的两类词。页面用“结构 + 使用方法”回答，比抄竞品的 `keeps cold 12 hours` 更安全，也更符合品牌语气。
+
 > 竞品普遍把 `leakproof`、`cup holder`、`6–12 小时保温` 写进标题。`leakproof` 现在有商品页依据，可以用；`cup holder`（侧袋可放杯）和固定保温小时数仍未确认，不跟写。
 
 ## 2. 页面 → 关键词映射（当前实现）
 
 | 页面 | 主词 | 支撑词 | Title（已上线） |
 | --- | --- | --- | --- |
-| `/lunch-bag` | insulated lunch bag | 15L / 25L、leak-proof、PEVA、removable strap、pockets | `Leak-Proof Insulated Lunch Bag, 15L & 25L \| Little Else` |
+| `/lunch-bag` | insulated lunch bag | 保温、15L / 25L、durable、wipe clean、leak-proof、PEVA | `Insulated Lunch Bag 15L & 25L \| Cold, Wipe-Clean, Durable` |
 | `/little-else` | little else | little else lunch bag、品牌实体 | `Little Else \| Insulated Lunch Bags, 15L & 25L` |
 | `/shop` | insulated lunch bag | 15L / 25L、3 colours | `Shop Insulated Lunch Bags, 15L & 25L — Little Else` |
 | `/shop/lunch-bag-15l` | 15L insulated lunch bag | PEVA、strap、pockets | `15L Insulated Lunch Bag \| Little Else` |
 | `/shop/lunch-bag-25l` | 25L insulated lunch bag | large、packing for two | `25L Insulated Lunch Bag \| Little Else` |
 | `/sizes` | 15L vs 25L lunch bag | capacity、what fits | `15L vs 25L Lunch Bag: Size Guide — Little Else` |
 | `/help` | PEVA lining care | food safety、insulation limits | `Help & policies — Little Else` |
+| `/tiktok-shop` | little else tiktok shop | TikTok Shop lunch bag、US、15L / 25L | `Little Else TikTok Shop \| Insulated Lunch Bag 15L & 25L` |
 
 **Meta description（当前）**
 
-- `/lunch-bag`：`Leak-proof insulated lunch bags in 15L and 25L: PEVA lining, removable shoulder strap, front and mesh pockets. Three colours. From $13.`
+- `/lunch-bag`：`Insulated lunch bags in 15L and 25L: leak-proof, wipe-clean PEVA lining, structured base, removable strap. Keeps lunch cold or warm on the commute. From $13.`
 - `/little-else`：`Little Else is an accessories label for the hours in between. The first object is an insulated lunch bag in 15L and 25L, with a leak-proof PEVA lining, in three colours.`
 
 ## 3. 已落地的改动
+
+**本轮（保温 / 容量 / 耐用 / 易清洗）**
+
+- `shared/seo.ts`：`/lunch-bag` title 改为 `Insulated Lunch Bag 15L & 25L | Cold, Wipe-Clean, Durable`；description 补 `wipe-clean`、`structured base`、`cold or warm`；FAQ 新增 6 问（冷藏时长、热食保温、升数选择、耐用、机洗、异味）；Product schema 增加 `additionalProperty`（Capacity / Insulation / Cleaning / Durability），`offers.itemCondition` 与 variant Dimensions。
+- `src/components/LunchBagSeoPage.tsx`：按四类卖点重排为 `Insulation`、`Capacity`、`What fits`、`Durability`、`Cleaning` 五段；保温写“减缓温度变化 + 冰袋 / 热袋用法”，耐用写 Oxford、结构底座、宽拉链、PEVA，清洁写四步法与不可机洗；图片 alt 补 `wipe-clean`、`commute` 等场景词。
+- `src/components/LunchBagSeoPage.tsx`：内链从 `<button onClick>` 改为真实 `<a href>`（`/sizes`、`/help`、`/shop`、`/shop/lunch-bag-15l`、`/shop/lunch-bag-25l`），普通点击仍走 History API，爬虫可抓取并用锚文本传递权重。
+- `docs/seo-keywords.md`：新增 1.3 四类卖点关键词表，标出事实边界。
+
+**TikTok Shop 页（`/tiktok-shop`）**
+
+- 新增独立落地页：官方店入口、15L / 25L listing、How to buy、站内与 TikTok Shop 分工、Find us、8 条 FAQ；`WebPage + ItemList + FAQPage + BreadcrumbList`。
+- 关键词主词定为 `Little Else TikTok Shop`，`TikTok Shop lunch bag` / `insulated lunch bag TikTok Shop` 只作 H2 与 FAQ 的支撑词，避免和 TikTok 官方类目页、`/lunch-bag` 自噬。
+- 内链：`/lunch-bag` CTA、页脚、sitemap 均指向 `/tiktok-shop`；页面内链为真实 `<a href>`。
+- `shared/seo.ts`：品牌 Organization 增加 `sameAs` 指向 TikTok Shop 店铺，加强品牌实体关联。
+
+**前一轮**
 
 - `shared/seo.ts`：两页 title / description / FAQ / JSON-LD 全部改写；Product schema 改为 15L、25L 两个 variant，补 `material`、`additionalProperty: Capacity`、`itemCondition`。
 - `src/components/LunchBagSeoPage.tsx`：H1 改为 `The Little Else insulated lunch bag, in 15L and 25L.`；新增 `Why a PEVA lining?` H2；尺寸/材质/装载/FAQ 文案围绕 15L、25L、PEVA、strap、pockets 重写；图片 alt 带上容量与材质词。
@@ -99,14 +129,17 @@
 - 容量写法统一 `15L` / `25L`（正文可写 `15 litres`），材质统一大写 `PEVA`。
 - 颜色写法统一 `Black`、`Grey`、`Navy`（美式拼写 Grey，跟商品页一致）。
 - `leak-proof` 可以用（商品页标题与 spec 已写）；`keeps warm for 12 hours`、`food-grade certified` 不写。
-- 锚文本不要全是 `click here`：用 `15L and 25L insulated lunch bags`、`PEVA lining care`、`compare 15L and 25L`。
+- 保温统一写 `slows the change in temperature` / `helps keep lunch cold or warm`，必须同时给出“起始温度、装满程度、冰袋 / 热袋”的条件；不写固定小时数。
+- 耐用只写结构和材料（Oxford 布、structured base、wide zip、PEVA 内衬），不写 `abrasion rating`、`lifetime warranty`、`tested to X cycles`。
+- 清洁统一写“湿布 + 温和皂 → 必要时手洗 → 撑开阴干”，并明确 `do not machine wash, bleach or tumble dry`。
+- 锚文本不要全是 `click here`：用 `15L and 25L insulated lunch bags`、`PEVA lining care`、`compare 15L and 25L`、`how to clean an insulated lunch bag`。
 
 ## 5. 站外与 30 / 60 / 90 天
 
 **30 天**
 
-- Google Search Console 提交 `sitemap.xml`，观察 `/lunch-bag` 的 query 里是否出现 `15l`、`peva`、`strap`。
-- TikTok 商品标题与站内 title 用同一套词，例如：`Leak-Proof Insulated Lunch Bag 15L, PEVA Lined, Removable Strap & Pockets — Little Else`。
+- Google Search Console 提交 `sitemap.xml`，观察 `/lunch-bag` 的 query 里是否出现 `15l`、`peva`、`cold`、`wipe clean`、`durable`。
+- TikTok 商品标题与站内 title 用同一套词，例如：`Insulated Lunch Bag 15L & 25L — Cold, Wipe-Clean, Durable — Little Else`。
 - TikTok 主页/店铺简介放站点链接，锚文本用品牌词，建立 `little else` 实体。
 
 **60 天**
@@ -127,9 +160,60 @@
 | 颜色名称 | 已确认：Black / Grey / Navy | 已完成 |
 | 15L / 25L 尺寸 | 已确认：30×22×23 / 35×28×28 cm | 已完成；重量仍未公布，页面不写 |
 | 价格 | 已确认：$13.37–$16.99（按 SKU） | 已完成；站内按 variant 显示 |
-| 固定保温时长 | 未确认 | 不写 `keeps warm for X hours` |
+| 固定保温时长 | 未确认 | 不写 `keeps warm for X hours`；FAQ 回答“取决于起始温度、装载量、环境与冰袋” |
 | 侧袋是否算杯架 | 未确认 | 不写 `cup holder` |
+| 耐磨测试 / 保修年限 | 未确认 | 不写 `abrasion rating`、`lifetime warranty`；耐用只讲结构 |
+| 是否可机洗 | 已确认不可：湿布 + 温和皂、手洗、阴干 | 页面与 FAQ 明确 `no machine wash` |
 | 高清商品图（≥1500px） | 目前只有 800×800 原图 | 首页/Story 全幅图仍是旧概念图，需换高清实拍 |
-| 保温时长 | 未写 | 是否可加 `keeps cold for X hours` |
-| 是否 leakproof | 写为“water-resistant, not leakproof” | 若确认可改，能吃到 `leakproof lunch bag` 流量 |
+| 是否 leakproof | 已按商品页写 leak-proof | 已吃 `leakproof lunch bag` 流量 |
 | 是否有杯架/更多口袋 | 写为 front pocket + bottle pocket | `cup holder` 类长尾 |
+
+## 7. TikTok Shop 落地页（`/tiktok-shop`）
+
+### 7.1 关键词：为什么是 `Little Else TikTok Shop`
+
+**主词：`Little Else TikTok Shop`**（品牌 + 平台，导航 / 交易意图）
+**次词：**`Little Else lunch bag TikTok Shop`、`TikTok Shop lunch bag`、`insulated lunch bag TikTok Shop`、`Little Else official TikTok Shop`
+**补充：**`buy Little Else lunch bag`、`Little Else lunch bag US`
+
+不把 `TikTok Shop lunch bag` 当 H1 / title 主词，也不做 `viral lunch bag`、`TikTok made me buy it lunch bag`：
+
+- `TikTok Shop lunch bag` 的 SERP 被 TikTok 官方类目页（`shop.tiktok.com/us/k/lunch-bags`）和大量 listing 占据，独立站正面打没有胜算；把它放在 H2 / FAQ / 正文里接平台限定长尾即可。
+- `viral lunch bag` 是内容趋势词，需要真实短视频和销量证据；目前没有，写“viral”属于虚假宣称。
+- 品牌词搜索量小，但从 TikTok 视频、主页或达人视频过来的人会搜它，转化最高，也能防止竞品截流。
+- 这一页不是第二个午餐包品类页，而是“在美国怎么通过 TikTok Shop 买到”的落地页，避免和 `/lunch-bag` 自噬。
+
+### 7.2 页面结构
+
+| 区块 | 作用 | 关键词落点 |
+| --- | --- | --- |
+| Hero | 官方店入口 + 美国市场说明 | `Little Else on TikTok Shop`、US、15L / 25L |
+| The listing | 两个 size 的商品卡 + Buy | `TikTok Shop lunch bag`、15L / 25L、PEVA |
+| How it works | 打开店铺 → 选 size → 在 TikTok 内结账 | `how to buy on TikTok Shop` |
+| Here and there | 站内 lookbook 与 TikTok Shop 成交的分工 | `Little Else official TikTok Shop` |
+| Find us | 在 TikTok Shop 搜 `Little Else` 的路径 | `find Little Else on TikTok Shop` |
+| FAQ | 官方店、美国配送、价格、退货、尺码 | 8 条问题型长尾 |
+
+### 7.3 Title / description
+
+- Title：`Little Else TikTok Shop | Insulated Lunch Bag 15L & 25L`
+- Description：`Shop Little Else on TikTok Shop in the US. The insulated lunch bag comes in 15L and 25L, Black, Grey and Navy. Payment and delivery stay inside TikTok.`
+- Schema：WebPage + ItemList + FAQPage + BreadcrumbList；品牌页 Organization 补 `sameAs` 指向 TikTok Shop 店铺。
+
+### 7.4 事实边界
+
+- 不写具体配送天数、免邮门槛、优惠券或“TikTok 官方保证”，这些以 listing 和 checkout 为准。
+- 价格写“以 TikTok Shop checkout 为准”，站内 from-price 只作参考。
+- 退货写“按 TikTok Shop 退货政策”，不承诺站内处理。
+- 不写 `viral`、`TikTok made me buy it`，除非之后有真实短视频 / 销量数据。
+- 美国市场：链接指向 `/us/store/`，文案写 US store；不扩写成“全球配送”。
+
+### 7.5 TikTok Shop 站内搜索（与 Google SEO 分开）
+
+TikTok Shop 的搜索是**站内搜索**，主要看 listing 的标题、属性、销量、评价和履约，不看这个网页。网页负责 Google 上的品牌词和“TikTok Shop lunch bag”类长尾；TikTok 站内负责类目词。
+
+建议把 listing 标题前置成：
+
+`Insulated Lunch Bag 15L & 25L — Leak-Proof PEVA Lining, Wipe Clean, Removable Strap, Black Grey Navy`
+
+属性尽量填全：容量 15L / 25L、材质 Oxford / PEVA、特性 leak-proof / wipe clean、场景 commuter / work / picnic。不要为了覆盖 `viral` 在标题里写没有依据的词。

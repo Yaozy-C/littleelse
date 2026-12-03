@@ -21,11 +21,12 @@ import { QuickView } from "./components/QuickView";
 import { SizeGuide } from "./components/SizeGuide";
 import { HelpPage } from "./components/HelpPage";
 import { LunchBagSeoPage } from "./components/LunchBagSeoPage";
+import { TikTokShopPage } from "./components/TikTokShopPage";
 import { Footer, Header, type RouteName } from "./components/Layout";
 import { useMotionSystem } from "./lib/motion";
 import { applySeo, siteUrl } from "./lib/seo";
 import { getJournalPost } from "./journal";
-import { brandSeo, lunchBagSeo } from "../shared/seo";
+import { brandSeo, lunchBagSeo, tiktokShopSeo } from "../shared/seo";
 
 type Panel = "search" | null;
 type Route = { name: RouteName; id?: string; color?: string; slug?: string };
@@ -50,6 +51,7 @@ function parsePath(): Route {
   }
   if (path === "/little-else") return { name: "brand-seo" };
   if (path === "/lunch-bag") return { name: "lunch-bag" };
+  if (path === "/tiktok-shop") return { name: "tiktok-shop" };
   if (path.startsWith("/journal/")) {
     return { name: "journal", slug: path.slice("/journal/".length) };
   }
@@ -128,6 +130,10 @@ export default function App() {
     }
     if (route.name === "lunch-bag") {
       applySeo(lunchBagSeo(site));
+      return;
+    }
+    if (route.name === "tiktok-shop") {
+      applySeo(tiktokShopSeo(site));
       return;
     }
 
@@ -249,7 +255,7 @@ export default function App() {
   }
 
   const currentNav: RouteName =
-    route.name === "product" ? "shop" : route.name;
+    route.name === "product" || route.name === "tiktok-shop" ? "shop" : route.name;
   const routeKey = [route.name, route.id, route.slug].filter(Boolean).join(":");
 
   return (
@@ -314,6 +320,8 @@ export default function App() {
           onOpen={openProduct}
           onNav={navigate}
         />
+      ) : route.name === "tiktok-shop" ? (
+        <TikTokShopPage products={products} onNav={navigate} />
       ) : route.name === "home" ? (
         <HomePage onShop={goShop} />
       ) : route.name === "story" ? (

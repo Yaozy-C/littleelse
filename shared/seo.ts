@@ -1,4 +1,5 @@
 import { fromPrice, sortProducts, products } from "./catalog";
+import { TIKTOK_SHOP_STORE_URL } from "./tiktok-shop";
 
 export type SeoFaq = { question: string; answer: string };
 
@@ -55,6 +56,16 @@ export const lunchBagFaqs: SeoFaq[] = [
       "Yes. Oxford fabric outside, a PEVA lining inside, and an insulated body that slows the change in temperature through a commute or a morning at a desk. It is not a hard cooler and we don't publish a fixed hour count: use an ice pack or heat pack for a long day.",
   },
   {
+    question: "How long does an insulated lunch bag keep food cold?",
+    answer:
+      "It depends on the starting temperature of the food, how full the bag is, the room you leave it in and whether you add an ice pack, so we don't publish a fixed hour count. The insulated body and PEVA lining slow the change in temperature through a commute or a morning at a desk. For a long day, chill the bag first, add an ice pack and keep it out of direct sun.",
+  },
+  {
+    question: "Can it keep a hot lunch warm?",
+    answer:
+      "Yes, for the trip and the hours around lunch rather than all day. Pack the food hot, add a heat pack, and follow normal food-safety guidance: hot food should stay hot, and it shouldn't sit out for hours. The bag is insulated, not heated.",
+  },
+  {
     question: "Is the insulated lunch bag leak-proof?",
     answer:
       "The PEVA lining is leak-proof for everyday spills and condensation. The zip is not a sealed cooler lid, so keep the bag upright and carry loose liquids in a separate bottle.",
@@ -63,6 +74,11 @@ export const lunchBagFaqs: SeoFaq[] = [
     question: "What is PEVA lining, and why use it for a lunch bag?",
     answer:
       "PEVA is a soft, leak-proof plastic lining used in lunch bags and cooler bags. It is water-resistant, odourless and easy to clean, so a spill or a leaky yoghurt does not soak into the fabric. Wipe it with a damp cloth and mild soap, then air dry the bag open.",
+  },
+  {
+    question: "How many litres should a lunch bag be?",
+    answer:
+      "There is no single rule, but the two Little Else sizes cover the usual cases. The 15L is for one person's lunch: a lunchbox, a 500 ml bottle in the side pocket and a snack. The 25L is for a full day or two people: two lunchboxes, a 1 litre bottle and fruit.",
   },
   {
     question: "Will a lunchbox and a bottle fit?",
@@ -80,14 +96,72 @@ export const lunchBagFaqs: SeoFaq[] = [
       "Three: Black, Grey and Navy. The lining is pale grey in all three.",
   },
   {
+    question: "Is the insulated lunch bag durable?",
+    answer:
+      "It is built as a fabric bag, not a hard cooler: an Oxford fabric shell, a structured base, a wide zip and a leak-proof PEVA lining that keeps spills off the fabric. We don't publish an abrasion rating or a lifetime warranty. Wiping spills, not overfilling it, carrying it by the handles when it is heavy and storing it open and dry are what make any fabric lunch bag last.",
+  },
+  {
     question: "How do I clean the PEVA lining?",
     answer:
       "Wipe the lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open. Do not machine wash, bleach or tumble dry.",
   },
   {
+    question: "Can I put the lunch bag in the washing machine?",
+    answer:
+      "No. Machine washing can distort the insulated body and the structured base. Wipe the PEVA lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open. Do not bleach or tumble dry.",
+  },
+  {
+    question: "How do I stop my lunch bag smelling?",
+    answer:
+      "Empty it after lunch instead of leaving a container inside overnight, wipe the lining after spills, and store it open and dry. For a lingering smell, wipe with mild soap and water, air it open in the shade, and make sure it is completely dry before the next use.",
+  },
+  {
     question: "Can I use it as a cooler bag for a picnic?",
     answer:
       "Yes, within reason. The 25L is the better picnic size: it holds two lunchboxes, a large bottle and fruit, and the insulated lining works with an ice pack. It is a soft lunch bag, not a hard cooler.",
+  },
+];
+
+export const tiktokShopFaqs: SeoFaq[] = [
+  {
+    question: "Is Little Else on TikTok Shop?",
+    answer:
+      "Yes. Little Else has an official TikTok Shop store in the US, and the insulated lunch bag is listed there in 15L and 25L, in Black, Grey and Navy.",
+  },
+  {
+    question: "How do I find the Little Else lunch bag on TikTok Shop?",
+    answer:
+      "Search “Little Else” in TikTok Shop, or use the store link on this page. The lunch bag listing is the insulated lunch bag with an adjustable strap and pockets. Choose 15L or 25L and your colour inside the listing.",
+  },
+  {
+    question: "Can I buy the lunch bag on this website?",
+    answer:
+      "No. This site is the lookbook: it shows the sizes, materials and care. Checkout, payment, delivery and returns happen on TikTok Shop. The Buy links open the matching listing.",
+  },
+  {
+    question: "Does Little Else ship to the US?",
+    answer:
+      "The TikTok Shop store linked from this page is the US store. Delivery options and the estimated date for your address are shown at TikTok Shop checkout.",
+  },
+  {
+    question: "How much is the lunch bag on TikTok Shop?",
+    answer:
+      "Prices on this site start at $13.37 for the 15L and $13.59 for the 25L. TikTok Shop shows the current price, any coupon and the shipping cost for your address at checkout; the checkout price is the one that applies.",
+  },
+  {
+    question: "Can I return the lunch bag?",
+    answer:
+      "Returns are handled by TikTok Shop under its return policy. The listing shows the terms that apply before you buy. If anything is unclear, write to hello@littleelse.com.",
+  },
+  {
+    question: "Which size should I choose?",
+    answer:
+      "The 15L is for one person's lunch: a lunchbox, a 500 ml bottle and a snack. The 25L is for a full day or two people: two lunchboxes, a 1 litre bottle and fruit. The size guide compares both side by side.",
+  },
+  {
+    question: "Why does the buy link open TikTok?",
+    answer:
+      "Because the order is completed on TikTok Shop. This site does not take payment, keep a cart or ship orders; TikTok Shop handles the transaction from checkout to delivery.",
   },
 ];
 
@@ -110,6 +184,7 @@ export function brandSeo(site: string) {
           alternateName: "little else",
           url: base(site),
           logo: abs(site, "/brand/wordmark-dark.svg"),
+          sameAs: [TIKTOK_SHOP_STORE_URL],
           slogan: "The little else is the point.",
           description:
             "An accessories label for the hours in between. The insulated lunch bag comes in 15L and 25L, with a leak-proof PEVA lining and three colours.",
@@ -167,8 +242,8 @@ export function lunchBagSeo(site: string) {
     ...sorted.flatMap((product) => product.variants.map((variant) => variant.price)),
   );
   return {
-    title: "Leak-Proof Insulated Lunch Bag, 15L & 25L | Little Else",
-    description: `Leak-proof insulated lunch bags in 15L and 25L: PEVA lining, removable shoulder strap, front and mesh pockets. Three colours. From $${(low / 100).toFixed(0)}.`,
+    title: "Insulated Lunch Bag 15L & 25L | Cold, Wipe-Clean, Durable",
+    description: `Insulated lunch bags in 15L and 25L: leak-proof, wipe-clean PEVA lining, structured base, removable strap. Keeps lunch cold or warm on the commute. From $${(low / 100).toFixed(0)}.`,
     canonical: url,
     image: abs(site, "/images/og-lunch-bag.jpg"),
     type: "product",
@@ -180,7 +255,7 @@ export function lunchBagSeo(site: string) {
           "@id": `${url}#product`,
           name: "Little Else Leak-Proof Insulated Lunch Bag",
           description:
-            "A leak-proof insulated lunch bag in 15L and 25L, with an Oxford fabric exterior, a PEVA lining, removable shoulder strap, front zip pocket and mesh pockets. Three colours.",
+            "A leak-proof insulated lunch bag in 15L and 25L, with an Oxford fabric exterior, a PEVA lining and an insulated body that slows the temperature change. Wipe-clean inside, structured base, removable shoulder strap, front zip pocket and mesh pockets. Three colours.",
           image: [
             abs(site, "/images/real/front-black.webp"),
             abs(site, "/images/real/open-grey.webp"),
@@ -189,6 +264,30 @@ export function lunchBagSeo(site: string) {
           brand: { "@type": "Brand", name: "Little Else" },
           category: "Insulated Lunch Bags",
           material: "Oxford fabric with a PEVA lining",
+          additionalProperty: [
+            {
+              "@type": "PropertyValue",
+              name: "Capacity",
+              value: "15 L or 25 L",
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Insulation",
+              value:
+                "Soft-sided insulated body with a leak-proof PEVA lining; add an ice pack or heat pack for a long day",
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Cleaning",
+              value:
+                "Wipe clean with a damp cloth and mild soap; hand wash; air dry open; do not machine wash or tumble dry",
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Durability",
+              value: "Oxford fabric shell, structured base and wide zip",
+            },
+          ],
           offers: {
             "@type": "AggregateOffer",
             priceCurrency: "USD",
@@ -196,6 +295,7 @@ export function lunchBagSeo(site: string) {
             highPrice: (high / 100).toFixed(2),
             offerCount: 6,
             availability: "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
             url: abs(site, "/shop"),
           },
           hasVariant: sorted.map((product) => ({
@@ -205,11 +305,18 @@ export function lunchBagSeo(site: string) {
             size: product.size,
             color: "Black, Grey, Navy",
             material: "Oxford fabric with a PEVA lining",
-            additionalProperty: {
-              "@type": "PropertyValue",
-              name: "Capacity",
-              value: `${product.capacityL} L`,
-            },
+            additionalProperty: [
+              {
+                "@type": "PropertyValue",
+                name: "Capacity",
+                value: `${product.capacityL} L`,
+              },
+              {
+                "@type": "PropertyValue",
+                name: "Dimensions",
+                value: product.dimensions,
+              },
+            ],
             offers: {
               "@type": "AggregateOffer",
               priceCurrency: "USD",
@@ -219,6 +326,7 @@ export function lunchBagSeo(site: string) {
               ).toFixed(2),
               offerCount: product.variants.length,
               availability: "https://schema.org/InStock",
+              itemCondition: "https://schema.org/NewCondition",
               url: abs(site, `/shop/${product.id}`),
             },
           })),
@@ -246,4 +354,67 @@ export function lunchBagSeo(site: string) {
   };
 }
 
-export const seoPages = ["/little-else", "/lunch-bag"];
+export function tiktokShopSeo(site: string) {
+  const url = abs(site, "/tiktok-shop");
+  const lunchProducts = sortProducts(
+    products.filter((product) => product.category === "lunch-bags"),
+  );
+  const description =
+    "Shop Little Else on TikTok Shop in the US. The insulated lunch bag comes in 15L and 25L, Black, Grey and Navy. Payment and delivery stay inside TikTok.";
+  return {
+    title: "Little Else TikTok Shop | Insulated Lunch Bag 15L & 25L",
+    description,
+    canonical: url,
+    image: abs(site, "/images/og-lunch-bag.jpg"),
+    type: "website",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": url,
+          url,
+          name: "Little Else on TikTok Shop",
+          description,
+          about: { "@type": "Thing", name: "Little Else insulated lunch bag" },
+          inLanguage: "en-US",
+        },
+        {
+          "@type": "ItemList",
+          "@id": `${url}#products`,
+          name: "Little Else lunch bags on TikTok Shop",
+          itemListElement: lunchProducts.map((product, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Product",
+              name: `Little Else ${product.size} insulated lunch bag`,
+              image: abs(site, product.image),
+              url: abs(site, `/shop/${product.id}`),
+              category: "Insulated Lunch Bags",
+            },
+          })),
+        },
+        {
+          "@type": "FAQPage",
+          "@id": `${url}#faq`,
+          mainEntity: tiktokShopFaqs.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: { "@type": "Answer", text: item.answer },
+          })),
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs(site, "/") },
+            { "@type": "ListItem", position: 2, name: "TikTok Shop", item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+export const seoPages = ["/little-else", "/lunch-bag", "/tiktok-shop"];

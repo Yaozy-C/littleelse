@@ -40,7 +40,8 @@
 | --- | --- |
 | `/` | **Landing**：分栏品牌 hero（钴蓝字标 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out（四个极短标签）；不放长文案、商品规格或商品卡 |
 | `/little-else` | **品牌 SEO 页**：Little Else 是什么、为什么做午餐包、品牌标准、包装、FAQ、站内互链 |
-| `/lunch-bag` | **午餐包 SEO 页**：15L / 25L 对比、PEVA 内衬、防漏、容量、装得下什么、材质护理、FAQ、Product/FAQ/Breadcrumb schema |
+| `/lunch-bag` | **午餐包 SEO 页**：保温原理与冰袋用法、15L / 25L 容量对比、装得下什么、耐用结构、PEVA 内衬四步清洁、FAQ、Product/FAQ/Breadcrumb schema |
+| `/tiktok-shop` | **TikTok Shop 落地页**：美国官方店入口、15L / 25L listing、How to buy、站内与 TikTok Shop 分工、Find us、FAQ、WebPage/ItemList/FAQ/Breadcrumb schema |
 | `/story` | **品牌页**：Our story masthead、女性 campaign 图 + manifesto、三个品牌原则、全幅静物、工作室手记、包装、What we leave out、品牌 CTA；没有商品网格、产品特写或价格 |
 | `/journal` | **Field notes**：Editorial masthead + lead story + 两条 notes；What we leave out / Why a lunch bag / One piece, one decision；`/journal/:slug` 为单篇 |
 | `/shop` | **Collection 页**：The collection masthead + 右侧品类索引（只显示有货的品类，带数量）；6 张午餐包商品卡（15L / 25L × 三色）；点卡片打开 quick-view 弹窗（尺寸/颜色 + Buy + 材质/尺寸；描述只留一行 subtitle），不跳页；PDP 路由保留给直接访问与 SEO |
@@ -58,6 +59,7 @@
 /shop/:id            单品详情
 /little-else         品牌 SEO 页
 /lunch-bag           午餐包 SEO 页
+/tiktok-shop         TikTok Shop 落地页（US）
 /story               品牌页
 /journal             Field notes 列表
 /journal/:slug       单篇
@@ -69,14 +71,14 @@
 
 ## SEO
 
-- `/little-else` 与 `/lunch-bag` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。
-- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList。
+- `/little-else`、`/lunch-bag` 与 `/tiktok-shop` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。`/tiktok-shop` 是 TikTok Shop 购买落地页，不复述午餐包规格。
+- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
 - 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
 - `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。部署前把其中的 `littleelse.com` 换成正式域名，并同步设置 `VITE_SITE_URL`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
-SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jpg`。
+SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jpg`、`docs/qa/desktop-tiktok-shop.jpg`；TikTok Shop 页另有 `docs/qa/desktop-tiktok-shop-full.jpg` 与 `docs/qa/mobile-tiktok-shop.jpg`。
 
 ## 商品数据
 

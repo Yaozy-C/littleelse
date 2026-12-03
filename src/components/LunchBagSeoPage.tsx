@@ -3,6 +3,7 @@ import { fromPrice, money, sortProducts, type Product } from "../../shared/catal
 import { lunchBagFaqs } from "../../shared/seo";
 import { FaqList } from "./Faq";
 import { ProductImage } from "./ProductImage";
+import { SeoLink } from "./SeoLink";
 
 type Props = {
   products: Product[];
@@ -25,9 +26,10 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
               The Little Else insulated lunch bag, in 15L and 25L.
             </h1>
             <p>
-              Two capacities, three colours. A leak-proof PEVA lining, a
-              removable shoulder strap and pockets for the bottle, the cutlery and
-              the phone — made for a lunchbox, not an expedition.
+              Two capacities, three colours. A leak-proof PEVA lining and an
+              insulated body that slow the temperature change on the commute, a
+              wipe-clean inside for the days lunch escapes, and a structured base
+              so the bag stands up while you pack it.
             </p>
             <div className="seo-price-line">
               <span>From {money(fromPrice(sizes[0]))}</span>
@@ -35,12 +37,12 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
               <span>Black / Grey / Navy</span>
             </div>
             <div className="seo-actions">
-              <button className="button" onClick={onShop}>
+              <SeoLink href="/shop" onNav={onShop} className="button">
                 Choose your size <ArrowRight size={15} />
-              </button>
-              <button className="text-link" onClick={() => onNav("/sizes")}>
+              </SeoLink>
+              <SeoLink href="/sizes" onNav={onNav}>
                 Compare 15L and 25L <ArrowRight size={14} />
-              </button>
+              </SeoLink>
             </div>
           </div>
           <figure className="seo-hero-figure seo-product-figure" data-reveal="media" data-reveal-delay="90">
@@ -52,10 +54,76 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
           </figure>
         </section>
 
+        <section className="seo-section" aria-labelledby="lunch-insulation" data-reveal>
+          <div className="seo-section-head">
+            <p className="eyebrow">Insulation</p>
+            <h2 id="lunch-insulation">
+              How an insulated lunch bag keeps food cold — or warm.
+            </h2>
+          </div>
+          <div className="seo-prose">
+            <p>
+              An insulated lunch bag is not a fridge. It slows the change in
+              temperature, so a lunch packed cold is still cold at the desk, and a
+              lunch packed warm still feels warm when you open it. The Little Else
+              bag does that with an Oxford fabric shell, a leak-proof PEVA lining
+              and an insulated body between the two.
+            </p>
+            <p>
+              We don’t publish a fixed hour count, because the honest number
+              depends on the food’s starting temperature, how full the bag is, the
+              room you leave it in and whether there is an ice pack inside. For a
+              normal commute and a morning at a desk, it does the job it was
+              designed for. For a long day, treat the ice pack or heat pack as part
+              of the lunch.
+            </p>
+          </div>
+          <div className="seo-materials">
+            <div>
+              <span>Cold</span>
+              <p>Chill the food first, then add an ice pack. A cold bag stays cold longer.</p>
+            </div>
+            <div>
+              <span>Warm</span>
+              <p>Pack hot food hot, add a heat pack, and eat within two hours.</p>
+            </div>
+            <div>
+              <span>Where</span>
+              <p>Keep the bag out of direct sun and the car boot. Shade matters as much as the lining.</p>
+            </div>
+            <div>
+              <span>Full</span>
+              <p>A full bag holds its temperature better than a half-empty one.</p>
+            </div>
+          </div>
+          <p className="seo-caption">
+            It is a soft lunch bag, not a hard cooler, and the zip is not a sealed
+            cooler lid. Read the{" "}
+            <SeoLink href="/help" onNav={onNav}>
+              food and insulation notes
+            </SeoLink>
+            .
+          </p>
+        </section>
+
         <section className="seo-section" aria-labelledby="lunch-sizes" data-reveal>
           <div className="seo-section-head">
-            <p className="eyebrow">Sizes</p>
-            <h2 id="lunch-sizes">Which insulated lunch bag size do you need?</h2>
+            <p className="eyebrow">Capacity</p>
+            <h2 id="lunch-sizes">15L or 25L: which lunch bag capacity do you need?</h2>
+          </div>
+          <div className="seo-prose">
+            <p>
+              Capacity is the inside volume, not the footprint. The 15L is one
+              person’s lunch: a lunchbox, a 500 ml bottle in the side mesh pocket,
+              a snack, and cutlery in the front zip pocket. The 25L is a full day or
+              two people: two lunchboxes, a 1 litre bottle and fruit, plus the
+              utensil straps the 15L does not have.
+            </p>
+            <p>
+              If you carry one lunch on the commute, the 15L is the easier bag. If
+              you pack for a double shift, a picnic or someone else, take the 25L;
+              it still fits on a passenger seat and under a desk.
+            </p>
           </div>
           <div className="seo-table-wrap">
             <table className="seo-size-table">
@@ -89,133 +157,18 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
             </table>
           </div>
           <p className="seo-caption">
-            Start with the 15L for a lunchbox, a drink and a snack. The 25L is for
-            double shifts, picnics and packing for two; it still fits on a
-            passenger seat and under a desk.
-          </p>
-        </section>
-
-        <section className="seo-section" aria-labelledby="lunch-design">
-          <div className="seo-section-head" data-reveal>
-            <p className="eyebrow">Design</p>
-            <h2 id="lunch-design">Insulated, without the equipment language.</h2>
-          </div>
-          <div className="seo-prose" data-reveal>
-            <p>
-              Oxford fabric outside, a leak-proof PEVA lining inside, and a wide
-              zip that opens flat so the bag can be packed and wiped out properly.
-              The base is structured, so it stands up on a counter instead of
-              collapsing into itself.
-            </p>
-            <p>
-              A removable shoulder strap goes over a coat, across the body or on a
-              hook by the door. A front zip pocket takes cutlery, a napkin or a
-              phone; a side mesh pocket is sized for a bottle, and a mesh pocket in
-              the lid holds the smaller things.
-            </p>
-            <p>
-              Three colours, no cooler logos, no expedition features. It is a bag
-              for lunch, not a piece of equipment.
-            </p>
-          </div>
-          <div className="seo-detail-grid" data-reveal-group>
-            <figure data-reveal="media">
-              <img
-                src="/images/real/open-grey.webp"
-                alt="Open Little Else insulated lunch bag with a PEVA lining and a packed lunch"
-                loading="eager"
-              />
-              <figcaption>PEVA lining</figcaption>
-            </figure>
-            <figure data-reveal="media">
-              <img
-                src="/images/real/pocket-grey.webp"
-                alt="Front zip pocket and side mesh pocket on the Little Else insulated lunch bag"
-                loading="eager"
-              />
-              <figcaption>Front pocket</figcaption>
-            </figure>
-            <figure data-reveal="media">
-              <img
-                src="/images/real/packed-grey.webp"
-                alt="The Little Else 25L insulated lunch bag packed with containers, a drink and fruit"
-                loading="eager"
-              />
-              <figcaption>Packed for the day</figcaption>
-            </figure>
-            <figure data-reveal="media">
-              <img
-                src="/images/real/inuse-grey.webp"
-                alt="The Little Else insulated lunch bag carried over the shoulder"
-                loading="eager"
-              />
-              <figcaption>Shoulder strap</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="seo-section" aria-labelledby="lunch-peva" data-reveal>
-          <div className="seo-section-head">
-            <p className="eyebrow">Lining</p>
-            <h2 id="lunch-peva">Why a PEVA lining?</h2>
-          </div>
-          <div className="seo-prose">
-            <p>
-              PEVA is a soft, leak-proof lining used in insulated lunch bags and
-              cooler bags. It is water-resistant and odourless, so a spill or a
-              leaky yoghurt stays on the surface instead of soaking into the shell.
-              Wipe it with a damp cloth and mild soap, and air the bag dry.
-            </p>
-            <p>
-              The zip is not a sealed cooler lid. Keep the bag upright, and carry
-              loose liquids in a separate bottle.
-            </p>
-          </div>
-          <p className="seo-caption">
-            Read the full{" "}
-            <button className="text-link" onClick={() => onNav("/help")}>
-              care and food-safety notes
-            </button>
+            Both sizes use the same PEVA lining, removable strap and pocket layout.{" "}
+            <SeoLink href="/sizes" onNav={onNav}>
+              Compare 15L and 25L side by side
+            </SeoLink>
             .
-          </p>
-        </section>
-
-        <section className="seo-section" aria-labelledby="lunch-materials" data-reveal>
-          <div className="seo-section-head">
-            <p className="eyebrow">Materials &amp; care</p>
-            <h2 id="lunch-materials">What the insulated lunch bag is made of.</h2>
-          </div>
-          <div className="seo-materials">
-            <div>
-              <span>Outer</span>
-              <p>Oxford fabric.</p>
-            </div>
-            <div>
-              <span>Lining</span>
-              <p>Leak-proof PEVA lining, wipe clean.</p>
-            </div>
-            <div>
-              <span>Strap &amp; pockets</span>
-              <p>
-                Removable shoulder strap, front zip pocket, side mesh pocket, lid
-                mesh pocket. Sample hardware.
-              </p>
-            </div>
-            <div>
-              <span>Care</span>
-              <p>Hand wash, air dry open. Do not machine wash or tumble dry.</p>
-            </div>
-          </div>
-          <p className="seo-caption">
-            The insulated body slows the change in temperature; this is not a hard
-            cooler. Use an ice pack or heat pack for a long day.
           </p>
         </section>
 
         <section className="seo-section" aria-labelledby="lunch-fit">
           <div className="seo-section-head" data-reveal>
             <p className="eyebrow">What fits</p>
-            <h2 id="lunch-fit">A lunch, not a packing puzzle.</h2>
+            <h2 id="lunch-fit">What fits in a 15L or 25L lunch bag?</h2>
           </div>
           <div className="seo-fit-grid" data-reveal-group>
             {sizes.map((product) => (
@@ -234,7 +187,144 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
                 </button>
               </article>
             ))}
+            <article data-reveal>
+              <span>Still deciding?</span>
+              <h3>Compare 15L and 25L.</h3>
+              <ul>
+                <li>Same PEVA lining, strap and pockets</li>
+                <li>25L adds utensil straps</li>
+                <li>Both fit under a desk</li>
+              </ul>
+              <SeoLink href="/sizes" onNav={onNav}>
+                Open the size guide <ArrowRight size={14} />
+              </SeoLink>
+            </article>
           </div>
+        </section>
+
+        <section className="seo-section" aria-labelledby="lunch-durability">
+          <div className="seo-section-head" data-reveal>
+            <p className="eyebrow">Durability</p>
+            <h2 id="lunch-durability">Is the lunch bag durable enough for every day?</h2>
+          </div>
+          <div className="seo-prose" data-reveal>
+            <p>
+              The shell is Oxford fabric: a tight, textured weave chosen because it
+              takes the knocks of a commute and wipes clean at the end of the week.
+              The base is structured, so the bag stands up on a counter instead of
+              collapsing into the lunch, and the wide zip opens flat so you are not
+              wrenching the opening every morning.
+            </p>
+            <p>
+              The parts that decide how long a fabric lunch bag lasts are the zip,
+              the base and the lining. Here the lining is PEVA: liquids stay on the
+              surface instead of soaking into the shell, which is what turns a lunch
+              bag sour. We don’t publish an abrasion rating or a lifetime warranty;
+              we do publish how to look after it.
+            </p>
+          </div>
+          <div className="seo-materials">
+            <div>
+              <span>Outer</span>
+              <p>Oxford fabric, wipe clean.</p>
+            </div>
+            <div>
+              <span>Lining</span>
+              <p>Leak-proof PEVA lining, wipe clean.</p>
+            </div>
+            <div>
+              <span>Base &amp; zip</span>
+              <p>Structured base, wide zip that opens flat.</p>
+            </div>
+            <div>
+              <span>Strap &amp; pockets</span>
+              <p>
+                Removable shoulder strap, front zip pocket, side mesh pocket, lid
+                mesh pocket.
+              </p>
+            </div>
+          </div>
+          <div className="seo-detail-grid" data-reveal-group>
+            <figure data-reveal="media">
+              <img
+                src="/images/real/open-grey.webp"
+                alt="Open Little Else insulated lunch bag showing the wipe-clean PEVA lining"
+                loading="eager"
+              />
+              <figcaption>PEVA lining</figcaption>
+            </figure>
+            <figure data-reveal="media">
+              <img
+                src="/images/real/pocket-grey.webp"
+                alt="Front zip pocket and side mesh bottle pocket on the Little Else insulated lunch bag"
+                loading="eager"
+              />
+              <figcaption>Front pocket</figcaption>
+            </figure>
+            <figure data-reveal="media">
+              <img
+                src="/images/real/packed-grey.webp"
+                alt="Little Else 25L insulated lunch bag packed with lunchboxes, a bottle and fruit"
+                loading="eager"
+              />
+              <figcaption>Packed for the day</figcaption>
+            </figure>
+            <figure data-reveal="media">
+              <img
+                src="/images/real/inuse-grey.webp"
+                alt="Little Else insulated lunch bag carried over the shoulder on a commute"
+                loading="eager"
+              />
+              <figcaption>Shoulder strap</figcaption>
+            </figure>
+          </div>
+          <p className="seo-caption">
+            Hardware shown is a pre-production sample. Don’t overfill the bag, carry
+            it by the handles when it is heavy, and wipe spills before they dry.
+          </p>
+        </section>
+
+        <section className="seo-section" aria-labelledby="lunch-cleaning" data-reveal>
+          <div className="seo-section-head">
+            <p className="eyebrow">Cleaning</p>
+            <h2 id="lunch-cleaning">How to clean an insulated lunch bag.</h2>
+          </div>
+          <div className="seo-prose">
+            <p>
+              The PEVA lining is what makes this bag easy to clean: a damp cloth and
+              mild soap take care of most spills, and nothing soaks through to the
+              fabric. Empty it at the end of the day rather than leaving a container
+              inside overnight — that is the habit that keeps a lunch bag from
+              smelling.
+            </p>
+          </div>
+          <div className="seo-materials">
+            <div>
+              <span>01 Empty</span>
+              <p>Take the food and containers out after lunch. Don’t store leftovers in the bag.</p>
+            </div>
+            <div>
+              <span>02 Wipe</span>
+              <p>Wipe the lining with a damp cloth and mild soap. Get into the corners and along the zip.</p>
+            </div>
+            <div>
+              <span>03 Wash</span>
+              <p>Hand wash with mild soap when it needs more than a wipe. Rinse and do not bleach.</p>
+            </div>
+            <div>
+              <span>04 Dry</span>
+              <p>Air dry the bag open, away from direct heat. Never tumble dry.</p>
+            </div>
+          </div>
+          <p className="seo-caption">
+            Do not machine wash, bleach or tumble dry; machine washing can distort
+            the insulated body and the structured base. The care label on the bag
+            takes priority. Full{" "}
+            <SeoLink href="/help" onNav={onNav}>
+              care and food-safety notes
+            </SeoLink>
+            .
+          </p>
         </section>
 
         <section className="seo-faq" aria-labelledby="lunch-faq-title" data-reveal>
@@ -251,13 +341,31 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
           <p className="eyebrow" data-reveal>Choose a size</p>
           <h2 data-reveal>Two sizes. Three colours.</h2>
           <div className="seo-actions" data-reveal>
-            <button className="button" onClick={onShop}>
+            <SeoLink href="/shop" onNav={onShop} className="button">
               Shop the insulated lunch bag <ArrowRight size={15} />
-            </button>
-            <button className="text-link" onClick={() => onNav("/little-else")}>
+            </SeoLink>
+            <SeoLink href="/little-else" onNav={onNav}>
               About Little Else
-            </button>
+            </SeoLink>
           </div>
+          <p className="seo-caption" data-reveal>
+            Shop by size:{" "}
+            <SeoLink href="/shop/lunch-bag-15l" onNav={onNav}>
+              15L insulated lunch bag
+            </SeoLink>{" "}
+            or{" "}
+            <SeoLink href="/shop/lunch-bag-25l" onNav={onNav}>
+              25L insulated lunch bag
+            </SeoLink>
+            .
+          </p>
+          <p className="seo-caption" data-reveal>
+            Buying in the US?{" "}
+            <SeoLink href="/tiktok-shop" onNav={onNav}>
+              See how TikTok Shop works
+            </SeoLink>
+            .
+          </p>
         </section>
       </article>
     </main>
