@@ -11,20 +11,29 @@
 | Token | 值 | 用途 |
 | --- | --- | --- |
 | `--paper` | `#ffffff` | 页面底色 |
-| `--paper-2` | `#f2f8fd` | 说明块、浅色分区 |
-| `--surface` | `#f7fafc` | 卡片内衬 |
-| `--stone` | `#e9f4fb` | 商品图衬底，冰蓝 |
+| `--paper-2` | `#f1f8f9` | 说明块、浅色分区 |
+| `--surface` | `#f7fbfb` | 卡片内衬 |
+| `--stone` | `#e9f5f6` | 商品图衬底，浅水色 |
 | `--ink` | `#0b1f33` | 正文，深海军蓝 |
-| `--blue-deep` | `#0d4fae` | 页脚，品牌深钴蓝 |
 | `--ink-soft` | `var(--ink)` | 次级正文，与正文同色，不再用灰 |
-| `--muted` | `var(--ink)` | 标签、说明，用字号/字重/蓝色区分，不用灰 |
-| `--line` | `#dbe7f0` | 分割线 |
-| `--line-strong` | `#bcd2e4` | 强分割线 |
-| `--blue` | `#1c5bd8` | 首页 hero、CTA band、链接、选中态 |
-| `--blue-deep` | `#0d4fae` | hover |
-| `--aqua` | `#94d6ea` | 字标点、小记号 |
+| `--muted` | `var(--ink)` | 标签、说明，用字号/字重/颜色区分，不用灰 |
+| `--line` | `#d8e9ea` | 分割线 |
+| `--line-strong` | `#b6d6d8` | 强分割线 |
+| `--aqua` | `#85ced1` | 品牌色：hero 面板、What we leave out 标签带、选中态、字标点 |
+| `--blue` | `#12767d` | 链接、eyebrow 横线、选中文字（可读的深水色） |
+| `--blue-deep` | `#0a4b51` | 页脚、hover 深色 |
+
+水漾蓝太亮，只能做「面」不能做「字」：白字放上去只有 1.79:1，淡色字放白底同样只有 1.79:1。所以 `#85ced1` 只用于色块、按钮底和字标点；需要文字或细线时压到 `#12767d`（白底 5.37:1），页脚用 `#0a4b51`（白底 9.82:1）。品牌色仍是 PANTONE 14-4812 本身，不是另换一只蓝。
 
 没有橄榄绿、酒红、黄铜或粉彩。商品为 Black / Grey / Navy；Navy 是商品色，不是界面色。
+
+## 2026-12-03 主题色：水漾蓝
+
+- 品牌色从钴蓝 `#1c5bd8` 换成潘通 2027 年度色水漾蓝 `#85ced1`（PANTONE 14-4812 Aqua Splash）；hero 面板、What we leave out 标签带、选中态直接用这个色值。
+- 水漾蓝只做底色面：hero / 标签带里的文字从白字改成深墨 `#0b1f33`（9.34:1）；字标的 i 点与句点改成白色，作为水面高光。
+- 链接、eyebrow 横线、1px 小记号用压暗的深水色 `#12767d`；页脚 `#0a4b51`。冰蓝衬底与分割线同步换成浅水色系。
+- `index.html` 的 `theme-color` 同步改为 `#85CED1`。
+- Shop 不上整块品牌色：masthead 下 3px 水线、当前品类 2px 水线、商品卡 hover 顶边转水漾蓝，三处线性点缀；商品图仍是浅水色衬底，让商品自身颜色说话。
 
 ## 字体
 
@@ -33,26 +42,26 @@
 - H1/H2：600 字重，字距 `-0.05em`，行高 0.92–0.96。
 - 正文：15–16px，行高 1.75。
 - 标签：8–9.5px 大写 + `0.16em` 字距。
-- 没有衬线字体，也没有斜体装饰；品牌感来自字标、钴蓝色块和干净的排布，而不是字体混搭。
+- 没有衬线字体，也没有斜体装饰；品牌感来自字标、水漾蓝面板和干净的排布，而不是字体混搭。
 
 ## 图形与图片
 
-- **Hero**：左右分栏——左侧钴蓝品牌面板（巨幅白色字标 + `le.` 印章 + 一句定位 + 一个入口），右侧 **Unsplash campaign 图**（Megan Ruth 的女性人像 + 花束，按原图比例完整展示，不裁头；不是产品 packshot）。首屏不出现孤立的产品图。
-- **产品**：只在 hero 之后出现；真实实拍、冰蓝衬底、2px 直角；不加投影。
-- **横幅**：全幅实拍，保留自然颜色 + 细颗粒；与钴蓝标签带形成硬切换。
-- **记号**：eyebrow 前是一段 14px 钴蓝横线；字标点是浅水蓝；没有圆点贴纸、徽章或跑马灯。
+- **Hero**：左右分栏——左侧水漾蓝面板（巨幅深墨字标 + `le.` 印章 + 一句定位 + 一个入口），右侧 **Unsplash campaign 图**（Megan Ruth 的女性人像 + 花束，按原图比例完整展示，不裁头；不是产品 packshot）。首屏不出现孤立的产品图。
+- **产品**：只在 hero 之后出现；真实实拍、浅水色衬底、2px 直角；不加投影。
+- **横幅**：全幅实拍，保留自然颜色 + 细颗粒；与水漾蓝标签带形成硬切换。
+- **记号**：eyebrow 前是一段 14px 深水色横线；hero 里的字标点是白色；没有圆点贴纸、徽章或跑马灯。
 - **动效**：180–260ms hover/transition；无自动播放。
 
 ## 版式
 
 - 正文最大 **2080px**，桌面边距 `clamp(24px, 3.2vw, 64px)`，移动端 18–24px；说明页 1680px。
 - **Header 一行**：字标 + 居中导航 + Search 文本按钮，直接贴顶；移动端收为 logo / search icon / menu。
-- **Landing `/`**：分栏品牌 hero（钴蓝字标 + campaign 人像）→ 三个品类入口（Lunch / Yoga / One-pieces，真实摄影，一张图一个品类）→ 钴蓝 What we leave out 标签带 → 页脚。首页不写长文案、不放商品规格/商品卡/packshot；品牌故事放在 `/story` 与 `/journal`。
-- **Shop `/shop`**：The collection masthead（左侧大标题 + 右侧品类索引 All / Lunch / Yoga / One-pieces，带数量）；14 张商品卡（Lunch 真实，Yoga / One-Pieces 占位商品）；商品卡左对齐、文字链 `Buy ↗`（直接打开 TikTok Shop 商品页）；点卡片打开 quick-view 弹窗（尺寸/颜色 + Buy on TikTok Shop + Material / Dimensions），不跳页，PDP 路由保留给直接访问与 SEO；占位商品显示 Coming soon，弹窗有明确的 placeholder note。
-- **Story `/story`**：Our story masthead（大标题 + 说明 + 印章）、女性 campaign 图 + manifesto、三个短原则、全幅静物、工作室手记、包装、钴蓝短标签带、品牌 CTA；不放商品特写/商品区块。
+- **Landing `/`**：分栏品牌 hero（水漾蓝面板 + campaign 人像）→ 三个品类入口（Lunch / Yoga / One-pieces，真实摄影，一张图一个品类）→ 水漾蓝 What we leave out 标签带 → 页脚。首页不写长文案、不放商品规格/商品卡/packshot；品牌故事放在 `/story` 与 `/journal`。
+- **Shop `/shop`**：The collection masthead（左侧大标题 + 右侧品类索引 All / Lunch / Yoga / One-pieces，带数量）；14 张商品卡（Lunch 真实，Yoga / One-Pieces 占位商品）；商品卡左对齐，价格与右下角的水漾蓝 `Buy ↗` 实心按钮同一行（直接打开 TikTok Shop 商品页）；点卡片打开 quick-view 弹窗（尺寸/颜色 + Buy on TikTok Shop + Material / Dimensions），不跳页，PDP 路由保留给直接访问与 SEO；占位商品显示 Coming soon，弹窗有明确的 placeholder note。
+- **Story `/story`**：Our story masthead（大标题 + 说明 + 印章）、女性 campaign 图 + manifesto、三个短原则、全幅静物、工作室手记、包装、水漾蓝短标签带、品牌 CTA；不放商品特写/商品区块。
 - **Journal**：Field notes masthead（左侧大标题 + 右侧说明/Issue）+ lead story（4:5 campaign 图 + 标题/摘要）+ 两条 notes；4:5 实拍，单篇长文、quote、下一篇。Journal 不堆午餐包商品图。
-- **PDP**：四视图、配色/尺寸、Buy on TikTok Shop、材质护理、尺寸对比、FAQ；矩形按钮、2px 圆角、冰蓝衬底。
-- 细 1px 冷灰分割线；无卡片投影；页脚用品牌深钴蓝 `#0d4fae`，与亮钴蓝 code band 区分。
+- **PDP**：四视图、配色/尺寸、Buy on TikTok Shop、材质护理、尺寸对比、FAQ；矩形按钮、2px 圆角、浅水色衬底。
+- 细 1px 冷灰分割线；无卡片投影；页脚用深水色 `#0a4b51`，与水漾蓝 code band 区分。
 - 移动端单列；商品页滚动 520px 后出现底部 Buy 条，接近页脚时隐藏。
 
 ## 2026-12-01 这一轮的关键判断
@@ -71,13 +80,13 @@
 
 ## 品牌资产
 
-- **字标**：定制矢量字标（不依赖 webfont）；i 点与句点改成品牌蓝，header / 包装共用同一路径。
-- **印章**：`le.` 圆形 seal，环文 `LITTLE ELSE · THE LITTLE ELSE IS THE POINT`；用于首页 hero、钴蓝标签带、story 水印。
+- **字标**：定制矢量字标（不依赖 webfont）；i 点与句点用深水色（hero 里为白色），header / 包装共用同一路径。
+- **印章**：`le.` 圆形 seal，环文 `LITTLE ELSE · THE LITTLE ELSE IS THE POINT`；用于首页 hero、水漾蓝标签带、story 水印。
 - **包装**：`public/brand/mailer.svg`、`hangtag.svg`、`label.svg`；Story 页 “In the box” 展示 mailer / hangtag / woven label。
 - **摄影**：
   - Campaign：真实产品图，自然颜色 + 细颗粒；用于品牌静物带。
   - Journal：真实 campaign 4:5，保持低饱和与细颗粒；不再使用产品 packshot。
-  - Product：真实颜色 + 冰蓝衬底 + 1:1 / 4:3，不加颗粒，避免影响判断颜色。
+  - Product：真实颜色 + 浅水色衬底 + 1:1 / 4:3，不加颗粒，避免影响判断颜色。
 
 ## 内容原则
 

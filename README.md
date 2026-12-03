@@ -10,7 +10,7 @@
 
 结构上把 **storefront、品牌页、产品页、Journal** 分开：
 
-- `/` 是 landing page：分栏品牌 hero（钴蓝字标 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out。首页不放长文案、商品规格或商品卡。
+- `/` 是 landing page：分栏品牌 hero（水漾蓝面板 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out。首页不放长文案、商品规格或商品卡。
 - `/story` 是品牌页：讲“为什么配饰重要、我们为哪些时刻做东西、我们相信什么样的安静”，不出现商品网格和价格。
 - `/journal` 是内容页：三条 Field notes（Design / Studio / One-pieces），`/journal/:slug` 是单篇；Journal 是品牌编辑内容，不是午餐包博客。
 - `/shop` 是 collection 页：品类筛选 + 6 张商品卡（15L / 25L × 三色），午餐包是在售商品。Yoga / One-pieces 尚未上架，数据保留但用 `hidden: true` 标记：不出现在商品卡、筛选计数、搜索、PDP 路由和 sitemap 里。
@@ -22,14 +22,14 @@
 
 ## 视觉方向
 
-- **底色**：纯白 `#ffffff`，冰蓝 `#eaf4fb`；正文深海军蓝 `#0b1f33`；页脚改用品牌深钴蓝 `#0d4fae`。
-- **强调色**：钴蓝 `#1c5bd8`，深一档 `#0d4fae`，浅水蓝 `#94d6ea`。
+- **底色**：纯白 `#ffffff`，浅水色底 `#f1f8f9`；正文深海军蓝 `#0b1f33`；页脚改用深水色 `#0a4b51`。
+- **强调色**：潘通 2027 年度色水漾蓝 `#85ced1`（PANTONE 14-4812 Aqua Splash），用于 hero 面板、What we leave out 标签带和选中态，配深墨字；链接与 1px 记号用可读的深水色 `#12767d`，hover 到 `#0a4b51`。
 - **字体**：只使用自托管的 **Switzer**（400–700，Fontshare）与定制字标；运行时无远程字体请求。商品名称/价格比上一版更大，优先保证可读性。
-- **字标**：小写 `little else.`，无衬线粗体，i 点 / 句点蓝色；首页 hero 直接以字标为主视觉。
-- **品牌资产**：定制 `little else.` 矢量字标（不依赖 webfont，蓝色 i 点 / 句点）+ `le.` 圆形印章 + 钴蓝短标签带；包装为 `mailer / hangtag / woven label` 三件套；钴蓝只属于品牌层。
-- **摄影风格**：使用真实产品图；横幅保留自然颜色 + 细颗粒；Product 保持真实颜色、冰蓝衬底，不加颗粒。
-- **商品图**：使用 TikTok Shop 实拍原图（`public/images/real/`），正面图放在冰蓝衬底上使用 multiply 融合，细节/场景图保留原背景。首页 Hero 是**钴蓝字标面板 + campaign 图（Megan Ruth 的女性人像 + 花束，不是 packshot）**；首页不出现商品 packshot。Shop 使用 The collection + 品类筛选 + 6 张商品卡；Journal、Story 也使用实拍。
-- **版式**：品牌主页是一个品类索引：钴蓝色块 + 巨大字标 + 一句定位 + 三个品类图（Lunch / Yoga / One-pieces）+ What we leave out。首页不出现长文案、商品规格或商品卡；品牌故事放在 `/story` 和 `/journal`。Shop 商品卡点开是 quick-view 弹窗，可选尺寸/颜色后点 Buy 直接跳 TikTok Shop，不跳站内页。正文最大 2080px，说明页 1680px；主按钮为深色直角按钮，商品卡用文字链 `Buy ↗`。
+- **字标**：小写 `little else.`，无衬线粗体，i 点 / 句点默认深水色、hero 里为白色；首页 hero 直接以字标为主视觉。
+- **品牌资产**：定制 `little else.` 矢量字标（不依赖 webfont，水色 i 点 / 句点）+ `le.` 圆形印章 + 水漾蓝短标签带；包装为 `mailer / hangtag / woven label` 三件套；品牌色只属于品牌层。
+- **摄影风格**：使用真实产品图；横幅保留自然颜色 + 细颗粒；Product 保持真实颜色、浅水色衬底，不加颗粒。
+- **商品图**：使用 TikTok Shop 实拍原图（`public/images/real/`），正面图放在浅水色衬底上使用 multiply 融合，细节/场景图保留原背景。首页 Hero 是**水漾蓝面板 + campaign 图（Megan Ruth 的女性人像 + 花束，不是 packshot）**；首页不出现商品 packshot。Shop 使用 The collection + 品类筛选 + 6 张商品卡；Journal、Story 也使用实拍。
+- **版式**：品牌主页是一个品类索引：水漾蓝面板 + 巨大字标 + 一句定位 + 三个品类图（Lunch / Yoga / One-pieces）+ What we leave out。首页不出现长文案、商品规格或商品卡；品牌故事放在 `/story` 和 `/journal`。Shop 商品卡点开是 quick-view 弹窗，可选尺寸/颜色后点 Buy 直接跳 TikTok Shop，不跳站内页。正文最大 2080px，说明页 1680px；主按钮为深色直角按钮；商品卡价格与右下角的水漾蓝 `Buy ↗` 实心按钮同一行。
 - **商品色**：**Black / Grey / Navy** 三种。品牌蓝只属于界面层，商品 Navy 是深海军蓝，不用于品牌元素。商品图为 TikTok Shop 实拍原图（`public/images/real/`），细节图为 Grey 色。
 
 详细规范见 `docs/visual-direction.md`，动效节奏见 `docs/motion.md`，本轮验收见 `design-qa.md`。
@@ -38,7 +38,7 @@
 
 | 路由 | 内容 |
 | --- | --- |
-| `/` | **Landing**：分栏品牌 hero（钴蓝字标 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out（四个极短标签）；不放长文案、商品规格或商品卡 |
+| `/` | **Landing**：分栏品牌 hero（水漾蓝面板 + campaign 人像）、Lunch / Yoga / One-pieces 三个品类入口、What we leave out（四个极短标签）；不放长文案、商品规格或商品卡 |
 | `/little-else` | **品牌 SEO 页**：Little Else 是什么、为什么做午餐包、品牌标准、包装、FAQ、站内互链 |
 | `/lunch-bag` | **午餐包 SEO 页**：保温原理与冰袋用法、15L / 25L 容量对比、装得下什么、耐用结构、PEVA 内衬四步清洁、FAQ、Product/FAQ/Breadcrumb schema |
 | `/lunch-bag-for-work` | **工作场景页**：通勤 / 办公桌 / 12 小时班 / 夜班 / 职业清单（护士、教师、工地、司机）/ 能力边界、8 条 FAQ、WebPage + FAQPage + BreadcrumbList schema |

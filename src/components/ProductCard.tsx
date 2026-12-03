@@ -30,19 +30,21 @@ export function ProductCard({
             ? `${product.size} · ${variant.name}`
             : variant.name}
         </p>
-        <p className="product-card-price">
-          <span>{money(variant.price)}</span>
-          {compareAt && compareAt > variant.price ? (
-            <s>{money(compareAt)}</s>
-          ) : null}
-        </p>
-        <BuyLink
-          product={product}
-          variantId={variant.id}
-          className="product-card-buy"
-          label="Buy"
-          campaign="shop"
-        />
+        <div className="product-card-footer">
+          <p className="product-card-price">
+            <span>{money(variant.price)}</span>
+            {compareAt && compareAt > variant.price ? (
+              <s>{money(compareAt)}</s>
+            ) : null}
+          </p>
+          <BuyLink
+            product={product}
+            variantId={variant.id}
+            className="product-card-buy is-solid"
+            label="Buy"
+            campaign="shop"
+          />
+        </div>
       </div>
     </article>
   );
