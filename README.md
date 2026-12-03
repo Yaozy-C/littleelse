@@ -130,15 +130,51 @@ npm run preview
 
 ## 部署
 
-`dist/` 是纯静态产物，上传到任意静态托管即可：Netlify、Vercel、Cloudflare Pages、S3 + CloudFront 或自有 Nginx。
+`dist/` 是纯静态产物。Cloudflare Pages、Netlify、Vercel、S3 + CloudFront 或自有 Nginx 都能直接托管。
 
-1. 构建时设置 `VITE_SITE_URL=https://<正式域名>`，让 canonical 与 Open Graph 使用正式域名；不设置时会退回 `window.location.origin`。
-2. 配置 SPA fallback，把未命中的路径重写到 `index.html`，否则直接访问 `/shop/...`、`/journal/...` 会 404：
-   - Netlify：`/*  /index.html  200`
-   - Vercel：rewrites 里配 `{ "source": "/(.*)", "destination": "/index.html" }`
-   - Nginx：`try_files $uri $uri/ /index.html;`
-3. 把 `public/sitemap.xml`、`public/robots.txt` 里的 `littleelse.com` 换成正式域名，构建后确认 `/sitemap.xml` 可访问。
-4. 开启 HTTPS，并让 `VITE_SITE_URL`、sitemap 域名、实际访问域名三者保持一致。
+### Cloudflare Pages
+
+仓库已包含 Pages 需要的配置：
+
+- `public/_redirects`：`/* /index.html 200`，History 路由回退，直接访问 `/shop/...`、`/journal/...` 不会 404。
+- `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy。
+- `.nvmrc`：Node 22，避免构建镜像默认版本过低。
+
+控制台（推荐，接 Git 自动部署）：
+
+1. 把最新代码推到 GitHub（`main` 分支）。Pages 只构建仓库里的文件，`public/sitemap.xml`、`public/_redirects` 要先提交。
+2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，授权后选择 `Yaozy-C/littleelse`。
+3. 构建设置：Framework preset 选 `Vite`（或 None），Build command 填 `npm run build`，Build output directory 填 `dist`，Root directory 留空。
+4. Environment variables（Production）：`VITE_SITE_URL=https://<正式域名>`（不要结尾斜杠）；`NODE_VERSION=22`（有 `.nvmrc` 时可选，填上更稳）。
+5. Save and Deploy，第一次会得到 `https://<project>.pages.dev`。
+6. Custom domains → Set up a domain，填正式域名；域名在 Cloudflare 托管时会自动建 CNAME 并签发证书，不在 Cloudflare 就按提示在你的 DNS 添加 CNAME 指向 `<project>.pages.dev`。
+7. 验证 `/`、`/shop`、直接打开 `/journal/why-a-lunch-bag`、`/sitemap.xml`、`/robots.txt`。
+
+之后每次 push 到 `main` 自动生产部署，其他分支生成预览地址。
+
+命令行（不接 Git 时）：
+
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name little-else
+```
+
+首次会要求浏览器登录 Cloudflare。
+
+### 其他托管
+
+通用要求只有两条：发布 `dist/`；把未命中的路径回退到 `index.html`。
+
+- Netlify：`/*  /index.html  200`（`public/_redirects` 已包含，可直接复用）
+- Vercel：rewrites 里配 `{ "source": "/(.*)", "destination": "/index.html" }`
+- Nginx：`try_files $uri $uri/ /index.html;`
+
+### 上线前检查
+
+1. `VITE_SITE_URL`、`public/sitemap.xml`、`public/robots.txt` 三处域名保持一致（当前写的是 `littleelse.com`）。
+2. 构建产物里确认 `/sitemap.xml` 返回 XML、`/robots.txt` 返回文本。
+3. 直接访问深层路由不 404，刷新不丢页面。
+4. HTTPS 由 Pages 自动处理，不需要额外配置。
 
 ## 目录
 
@@ -174,6 +210,9 @@ shared/catalog.ts               商品、配色、容量与价格配置
 tests/                          纯逻辑单测（商品目录、TikTok Shop 链接）
 public/sitemap.xml              静态 sitemap（域名需手动替换）
 public/robots.txt               静态 robots.txt
+public/_redirects               Cloudflare Pages / Netlify 的 SPA 回退
+public/_headers                 Cloudflare Pages 响应头（缓存与安全）
+.nvmrc                          Pages 构建使用的 Node 版本
 public/fonts/                   自托管 Switzer（Fontshare，ITF Free Font License）
 public/images/                  商品图；real/ 为 TikTok Shop 实拍，其余为概念图
 docs/assets/                    商品图 PNG 源文件（不参与构建）
