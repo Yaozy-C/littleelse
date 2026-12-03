@@ -130,42 +130,46 @@ npm run preview
 
 ## 部署
 
-`dist/` 是纯静态产物。Cloudflare Pages、Netlify、Vercel、S3 + CloudFront 或自有 Nginx 都能直接托管。
+`dist/` 是纯静态产物。Cloudflare Workers、Netlify、Vercel、S3 + CloudFront 或自有 Nginx 都能托管。
 
-### Cloudflare Pages
+### Cloudflare（Worker + Static Assets）
 
-仓库已包含 Pages 需要的配置：
+Cloudflare 现在把 Git 导入的静态站部署成 **Worker + Static Assets**：构建日志里跑的是 `wrangler deploy`，API 是 `workers/scripts/...`，不是旧版 Pages 的 `wrangler pages deploy`。仓库已带好：
 
-- `public/_redirects`：`/* /index.html 200`，History 路由回退，直接访问 `/shop/...`、`/journal/...` 不会 404。
+- `wrangler.jsonc`：`assets.directory = ./dist`，`not_found_handling = "single-page-application"`，未命中的路径回退到 `index.html`。
 - `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy。
 - `.nvmrc`：Node 22，避免构建镜像默认版本过低。
 
-控制台（推荐，接 Git 自动部署）：
+**不要**再往 `_redirects` 写 `/* /index.html 200`：Static Assets 会把 `/index.html` 规范化成 `/index`，再被 `/*` 命中，部署时直接报 `Invalid _redirects configuration ... [code: 100324]`。SPA 回退已经由 `not_found_handling` 负责。
 
-1. 把最新代码推到 GitHub（`main` 分支）。Pages 只构建仓库里的文件，`public/sitemap.xml`、`public/_redirects` 要先提交。
-2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，授权后选择 `Yaozy-C/littleelse`。
-3. 构建设置：Framework preset 选 `Vite`（或 None），Build command 填 `npm run build`，Build output directory 填 `dist`，Root directory 留空。
+控制台（接 Git 自动部署）：
+
+1. 把最新代码推到 GitHub `main`。构建只认仓库里的文件，`public/sitemap.xml` 等要先提交。
+2. Dashboard → Workers & Pages → Create → Workers → Import a repository（或 Connect to Git），选 `Yaozy-C/littleelse`。
+3. 构建配置：Build command 填 `npm run build`，Deploy command 保持默认 `npx wrangler deploy`。
 4. Environment variables（Production）：`VITE_SITE_URL=https://<正式域名>`（不要结尾斜杠）；`NODE_VERSION=22`（有 `.nvmrc` 时可选，填上更稳）。
-5. Save and Deploy，第一次会得到 `https://<project>.pages.dev`。
-6. Custom domains → Set up a domain，填正式域名；域名在 Cloudflare 托管时会自动建 CNAME 并签发证书，不在 Cloudflare 就按提示在你的 DNS 添加 CNAME 指向 `<project>.pages.dev`。
+5. Deploy，第一次会得到 `https://littleelse.<account>.workers.dev`。
+6. Custom domains → Add custom domain，填正式域名；域名在 Cloudflare 托管时会自动建记录并签发证书，不在 Cloudflare 就按其提示在 DNS 添加记录。
 7. 验证 `/`、`/shop`、直接打开 `/journal/why-a-lunch-bag`、`/sitemap.xml`、`/robots.txt`。
 
-之后每次 push 到 `main` 自动生产部署，其他分支生成预览地址。
+之后每次 push 到 `main` 自动部署，其他分支生成预览地址。
 
 命令行（不接 Git 时）：
 
 ```sh
 npm run build
-npx wrangler pages deploy dist --project-name little-else
+npx wrangler deploy
 ```
 
 首次会要求浏览器登录 Cloudflare。
+
+> 如果项目确实是旧版 Pages（`wrangler pages deploy`），没写 `404.html` 时 Pages 会自动用 `index.html` 回退；只有在 Pages 上才考虑加 `_redirects`，并且不要同时配置 `not_found_handling`。
 
 ### 其他托管
 
 通用要求只有两条：发布 `dist/`；把未命中的路径回退到 `index.html`。
 
-- Netlify：`/*  /index.html  200`（`public/_redirects` 已包含，可直接复用）
+- Netlify：在发布目录里放 `_redirects`，内容 `/*  /index.html  200`
 - Vercel：rewrites 里配 `{ "source": "/(.*)", "destination": "/index.html" }`
 - Nginx：`try_files $uri $uri/ /index.html;`
 
@@ -174,7 +178,7 @@ npx wrangler pages deploy dist --project-name little-else
 1. `VITE_SITE_URL`、`public/sitemap.xml`、`public/robots.txt` 三处域名保持一致（当前写的是 `littleelse.com`）。
 2. 构建产物里确认 `/sitemap.xml` 返回 XML、`/robots.txt` 返回文本。
 3. 直接访问深层路由不 404，刷新不丢页面。
-4. HTTPS 由 Pages 自动处理，不需要额外配置。
+4. HTTPS 由 Cloudflare 自动处理，不需要额外配置。
 
 ## 目录
 
@@ -210,9 +214,9 @@ shared/catalog.ts               商品、配色、容量与价格配置
 tests/                          纯逻辑单测（商品目录、TikTok Shop 链接）
 public/sitemap.xml              静态 sitemap（域名需手动替换）
 public/robots.txt               静态 robots.txt
-public/_redirects               Cloudflare Pages / Netlify 的 SPA 回退
-public/_headers                 Cloudflare Pages 响应头（缓存与安全）
-.nvmrc                          Pages 构建使用的 Node 版本
+public/_headers                 Cloudflare 响应头（缓存与安全）
+wrangler.jsonc                  Worker + Static Assets 配置与 SPA 回退
+.nvmrc                          Cloudflare 构建使用的 Node 版本
 public/fonts/                   自托管 Switzer（Fontshare，ITF Free Font License）
 public/images/                  商品图；real/ 为 TikTok Shop 实拍，其余为概念图
 docs/assets/                    商品图 PNG 源文件（不参与构建）
