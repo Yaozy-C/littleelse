@@ -101,7 +101,7 @@ SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jp
 - 纯静态前端：没有 Node 服务、没有数据库、没有 API；`npm run build` 产出的 `dist/` 可直接部署
 - History API 路由：`/shop`、`/shop/:id`、`/story`、`/journal/:slug`；没有 hash，静态托管需要把未知路径 fallback 到 `index.html`
 - 商品数据在 `shared/catalog.ts`，前端直接 import，不做运行时请求
-- 不收集用户数据：没有订阅表单、没有账号、没有埋点
+- 访问统计走 Google Tag Manager（`GTM-P4Z9CNW7`）；没有账号、没有订阅表单
 - Lucide 图标、原生 HTML `<dialog>`（键盘焦点管理及 Escape 关闭）
 - 无 UI 框架、无运行时字体请求
 
@@ -253,9 +253,17 @@ docs/qa/                        验收截图与方向板
 
 站点没有服务端：没有 API、没有数据库、没有 Node 运行时。商品直接来自 `shared/catalog.ts`，页面 import 后渲染；支付与履约仍在 TikTok Shop 完成。
 
-站点不收集用户数据：没有账号、没有表单提交、没有分析或埋点。页脚的邮件订阅暂未上线；需要收集邮箱时，接入邮件服务（Mailchimp、Buttondown、ConvertKit 等）并补好隐私政策后再加回表单。
+站点没有账号与表单提交；唯一的用户数据采集是 Google Tag Manager / GA4 的访问统计，说明见“访问统计”。页脚的邮件订阅暂未上线；需要收集邮箱时，接入邮件服务（Mailchimp、Buttondown、ConvertKit 等）并补好隐私政策后再加回表单。
 
 唯一的环境变量是 `VITE_SITE_URL`（可选）：设置后用真实域名生成 canonical / OG，否则用 `window.location.origin`。`public/sitemap.xml`、`public/robots.txt` 是手写静态文件，部署前把 `littleelse.com` 换成正式域名。
+
+## 访问统计
+
+站点通过 Google Tag Manager 容器 `GTM-P4Z9CNW7` 接入 GA4，代码写在 `index.html`：`window.dataLayer` + `gtag()` 初始化，异步加载 `gtm.js`，`<noscript>` 里有兜底 iframe。
+
+- GTM 默认的 All Pages 触发器只在首次加载时结算一次 page view。这是 SPA，路由切换走 `history.pushState`；要让 `/shop`、`/journal/...` 各自计数，需要在 GTM 里给 GA4 的 `page_view` 事件加 **History Change** 触发器。
+- 本地开发（`127.0.0.1:5173`）和 `*.workers.dev` 预览同样会上报。不想污染数据的话，可以在 GTM 里加 hostname 条件，或告诉我加一层 hostname 过滤。
+- 会写 `_ga` / `_gid` Cookie；面向欧盟/英国上线前需要同意管理，见“上线状态”。
 
 ## 上线状态
 
@@ -266,11 +274,12 @@ docs/qa/                        验收截图与方向板
 - 全部路由、响应式布局、键盘可达性与基础无障碍检查通过。
 - 商品价格、容量、尺寸、颜色与 TikTok Shop 一致；Buy 直达 TikTok Shop，站内不收款、不发货、不发订单邮件。
 - 没有虚构的用户评价、媒体报道、销量或环保认证。
-- 站点不收集用户数据：没有账号、表单提交或埋点。
+- 没有账号、登录或表单提交；访问统计见“访问统计”。
 - `dist/` 为纯静态产物，SPA fallback 与部署步骤见“部署”。
 
 **上线前必须处理**
 
+- **合规**：GTM / GA4 会写 `_ga` 等 Cookie，面向欧盟/英国需要 Cookie 同意（Consent Mode v2）与正式隐私政策；上线前补齐。
 - **域名**：把 `public/sitemap.xml`、`public/robots.txt` 里的 `littleelse.com` 换成正式域名，并设置 `VITE_SITE_URL`。
 - **商品资料**：Yoga Sock 与 One-Piece 尚未上架；上架前补真实图片、SKU、价格和 TikTok Shop 链接。
 - **参数核对**：材料（Oxford 外层 / PEVA 内衬）、容量、尺寸与护理说明需与实物一致；保温时长和食品接触安全信息补齐后再对外承诺。
