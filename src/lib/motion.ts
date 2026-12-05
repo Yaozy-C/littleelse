@@ -9,6 +9,9 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
  * timing stays consistent instead of each component inventing its own.
  */
 
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 const STAGGER_MS = 70;
 const DEFAULT_MAX_STEPS = 5;
 
@@ -33,7 +36,7 @@ function revealDelay(element: HTMLElement): number {
 }
 
 export function useMotionSystem() {
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!("IntersectionObserver" in window)) return;
 
     const root = document.documentElement;

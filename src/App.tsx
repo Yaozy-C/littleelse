@@ -23,52 +23,18 @@ import { HelpPage } from "./components/HelpPage";
 import { LunchBagSeoPage } from "./components/LunchBagSeoPage";
 import { WorkLunchBagSeoPage } from "./components/WorkLunchBagSeoPage";
 import { TikTokShopPage } from "./components/TikTokShopPage";
-import { Footer, Header, type RouteName } from "./components/Layout";
+import { Footer, Header } from "./components/Layout";
 import { useMotionSystem } from "./lib/motion";
 import { applySeo, siteUrl } from "./lib/seo";
+import { parsePath, type Route, type RouteName } from "./lib/routes";
+import { seoForPath } from "./lib/route-seo";
 import { getJournalPost } from "./journal";
-import { brandSeo, lunchBagSeo, productSeo, tiktokShopSeo, workLunchBagSeo } from "../shared/seo";
 
 type Panel = "search" | null;
-type Route = { name: RouteName; id?: string; color?: string; slug?: string };
 
-function parsePath(): Route {
-  const raw = window.location.pathname + window.location.search;
-  const [pathname, search] = raw.split("?");
-  const path = pathname.replace(/\/+$/, "") || "/";
-  if (path === "/") return { name: "home" };
-  if (path.startsWith("/shop/")) {
-    return {
-      name: "product",
-      id: path.slice("/shop/".length),
-      color: new URLSearchParams(search).get("color") || undefined,
-    };
-  }
-  if (path.startsWith("/products/")) {
-    return {
-      name: "product",
-      id: path.slice("/products/".length),
-      color: new URLSearchParams(search).get("color") || undefined,
-    };
-  }
-  if (path === "/little-else") return { name: "brand-seo" };
-  if (path === "/lunch-bag") return { name: "lunch-bag" };
-  if (path === "/lunch-bag-for-work") return { name: "work-lunch-bag" };
-  if (path === "/tiktok-shop") return { name: "tiktok-shop" };
-  if (path.startsWith("/journal/")) {
-    return { name: "journal", slug: path.slice("/journal/".length) };
-  }
-  if (path === "/journal") return { name: "journal" };
-  if (path === "/story") return { name: "story" };
-  if (path === "/shop") return { name: "shop" };
-  if (path === "/sizes") return { name: "sizes" };
-  if (path === "/help") return { name: "help" };
-  return { name: "not-found" };
-}
-
-export default function App() {
+export default function App({ initialPath }: { initialPath?: string } = {}) {
   const products = initialProducts;
-  const [route, setRoute] = useState<Route>(parsePath);
+  const [route, setRoute] = useState<Route>(() => parsePath(initialPath));
   const [panel, setPanel] = useState<Panel>(null);
   const [quickView, setQuickView] = useState<{ product: Product; variantId?: string } | null>(null);
   const [variant, setVariant] = useState("ink");
@@ -123,105 +89,8 @@ export default function App() {
   }, [route]);
 
   useEffect(() => {
-    const site = siteUrl();
-    const home = `${site}/`;
-    const post = route.slug ? getJournalPost(route.slug) : undefined;
-
-    if (route.name === "brand-seo") {
-      applySeo(brandSeo(site));
-      return;
-    }
-    if (route.name === "lunch-bag") {
-      applySeo(lunchBagSeo(site));
-      return;
-    }
-    if (route.name === "work-lunch-bag") {
-      applySeo(workLunchBagSeo(site));
-      return;
-    }
-    if (route.name === "tiktok-shop") {
-      applySeo(tiktokShopSeo(site));
-      return;
-    }
-    if (route.name === "not-found" || (route.name === "product" && !routeProduct)) {
-      applySeo({
-        title: "Page not found — Little Else",
-        description:
-          "That page is not here. Shop the insulated lunch bag, compare 15L and 25L, or read the care guide.",
-        canonical: `${site}${window.location.pathname}`,
-        image: `${site}/images/og.jpg`,
-        robots: "noindex,follow",
-      });
-      return;
-    }
-
-    const base = {
-      canonical: home,
-      image: `${site}/images/og.jpg`,
-      type: "website",
-    };
-
-    if (route.name === "product" && routeProduct) {
-      applySeo(productSeo(site, routeProduct));
-      return;
-    }
-    if (route.name === "journal" && post) {
-      applySeo({
-        ...base,
-        title: `${post.title} — Little Else`,
-        description: post.excerpt,
-        canonical: `${site}/journal/${post.slug}`,
-        type: "article",
-      });
-      return;
-    }
-
-    const pages: Record<string, { title: string; description: string; path: string }> = {
-      home: {
-        title: "Little Else — Insulated Lunch Bags, 15L & 25L",
-        description:
-          "Little Else is an accessories label for the hours in between. The insulated lunch bag comes in 15L and 25L, in Black, Grey and Navy. From $13.",
-        path: "/",
-      },
-      story: {
-        title: "Our story — Little Else",
-        description:
-          "Why Little Else makes accessories, what we leave out, and the hours in between.",
-        path: "/story",
-      },
-      journal: {
-        title: "Field notes on lunch and the hours between — Little Else",
-        description:
-          "Notes from the Little Else studio on lunch, work and the hours in between: what we pack, what we leave out, and how to look after the bag.",
-        path: "/journal",
-      },
-      shop: {
-        title: "Shop Lunch Bags — 15L & 25L | Little Else",
-        description:
-          "The Little Else lunch bag in 15L and 25L, Black, Grey and Navy. Leak-proof PEVA lining, removable strap, structured base. Buy on TikTok Shop from $13.",
-        path: "/shop",
-      },
-      sizes: {
-        title: "15L vs 25L Lunch Bag: Which Size? — Little Else",
-        description:
-          "Compare the 15L and 25L Little Else lunch bag: capacities, dimensions, what fits in each, and which size to take for work, the gym and travel.",
-        path: "/sizes",
-      },
-      help: {
-        title: "Lunch Bag Care: Cleaning, Smells, Ice Packs — Little Else",
-        description:
-          "How to clean a PEVA lunch bag, stop it smelling, use an ice pack and store it. Care, food-safety notes and policies for the Little Else insulated lunch bag.",
-        path: "/help",
-      },
-    };
-    const page = pages[route.name] || pages.home;
-    applySeo({
-      ...base,
-      title: page.title,
-      description: page.description,
-      canonical: `${site}${page.path}`,
-    });
-  }, [route.name, routeProduct, route.slug]);
+    applySeo(seoForPath(siteUrl(), window.location.pathname + window.location.search));
+  }, [route.name, route.id, route.slug]);
 
   const searchResults = listedProducts(products).filter((p) =>
     `${p.name} ${p.size} ${p.capacityL} litres ${p.fitsShort} ${p.bestFor} ${p.dimensions} ${p.variants.map((v) => v.name).join(" ")}`

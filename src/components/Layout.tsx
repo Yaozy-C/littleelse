@@ -3,20 +3,8 @@ import { Search } from "lucide-react";
 import { Wordmark } from "./Graphics";
 import { TikTokProfileLink } from "./TikTokProfileLink";
 import { tiktokStoreLink, withTikTokTracking } from "../../shared/tiktok-shop";
+import type { RouteName } from "../lib/routes";
 
-export type RouteName =
-  | "home"
-  | "story"
-  | "brand-seo"
-  | "journal"
-  | "shop"
-  | "lunch-bag"
-  | "work-lunch-bag"
-  | "tiktok-shop"
-  | "product"
-  | "sizes"
-  | "help"
-  | "not-found";
 
 const navItems: { label: string; path: string; name: RouteName }[] = [
   { label: "Shop", path: "/shop", name: "shop" },

@@ -12,7 +12,7 @@
 1. **词够了，结构不够。** 401 条词已经有 15 个簇，但缺“一个词对应一个页面、一个句子槽位”的映射，结果同一批词在 `<title>`、H1、H2 之间来回搬。
 2. **真正要补的是 3 类页面，不是更多词**：SKU 页缺 `Product` schema、`/sizes` 与 `/help` 的 title1 没有主词、Journal 只有 3 篇品牌随笔，没有一篇接搜索需求。
 3. **2026 年有两个变化要写进规则**：Google 会改写约四分之三的 title（所以 title 不是唯一入口，H1 / og:title / 锚文本要一起写）；FAQ 富结果已于 2026-05-07 下线（所以 FAQ 不是拿星标的工具，是拿 AI 引用和长尾的工具）。
-4. **本站是纯前端 SPA，首屏 HTML 只有一份通用 meta。** 这比“再多写 200 个词”更限制抓取与 AI 引用；预渲染是性价比最高的一次性技术投入。
+4. **本站曾经是纯前端 SPA，首屏 HTML 只有一份通用 meta。** 现在已在构建时预渲染 15 条公开路由：静态 HTML 里直接有每页 title / description / canonical / OG / JSON-LD 和正文，Google 不执行 JS 也能读。
 5. **一个意图只留一个 owner URL。** 401 条词不要平均分给 10 个页面；商业词进 6 个页面，信息词进 Journal / Help，剩下的放 H2、FAQ、alt，不单独建页。
 
 ### 0.1 优先级总表
@@ -23,7 +23,7 @@
 | P0 | PDP 补 `Product` + `BreadcrumbList` schema | 商品富结果资格 | 0.5 天 | `/shop/:id` |
 | P0 | 修 soft 404（未知路由现在返回首页 200） | 索引质量 | 0.5 天 | `src/App.tsx` |
 | P1 | Journal 6 篇（先写 3 篇） | 非品牌自然流量 | 2–3 周 | `/journal/*` |
-| P1 | 预渲染 / 静态 head | 抓取、社交预览、AI 引用 | 2–3 天 | 构建层 |
+| P0 | 预渲染 15 条路由（已完成） | 抓取、社交预览、AI 引用 | 已完成 | 构建层 |
 | P2 | 产品命名（The Everyday / The Long Day） | 产品名被搜 | 1 天 | title、H1、商品名、TikTok listing |
 | P2 | 评论、礼物季、下一品类 | 转化与季节流量 | 1–2 月 | `/shop`、Journal |
 
@@ -360,7 +360,7 @@ SKU 页：{容量} {主词} — {1 个差异点} | {品牌}
 | `/help` | `how to clean insulated lunch bag` | `Lunch Bag Care: Cleaning, Smells, Ice Packs — Little Else`（57） | `Lunch bag care, plainly.` | 7 | WebPage / FAQ / Breadcrumb |
 | `/tiktok-shop` | `little else tiktok shop` | `Little Else TikTok Shop \| Insulated Lunch Bag 15L & 25L`（55） | `Little Else on TikTok Shop.` | 5 | WebPage / ItemList / FAQ / Breadcrumb |
 
-> **落地状态（2026-12-05）**：§4.2–§4.11 的 meta title / H1 与主要 H2 已落地；PDP 已补 `Product` + `BreadcrumbList`；未知路由已改为 noindex 404；尺寸表 / 品牌页 CTA / 首页 CTA 已改成真实 `<a href>`。`/shop` 的 `Which size?` / `Buying in the US?` 目前是链接块，不是 H2；PDP 的 15L/25L 对比句放在 `What fits` H2 下；`/lunch-bag` 的 FAQ 仍是 16 问，未按建议删到 10 问。
+> **落地状态（2026-12-05）**：§4.2–§4.11 的 meta title / H1 与主要 H2 已落地；PDP 已补 `Product` + `BreadcrumbList`；15 条公开路由已预渲染成静态 HTML；未知路由已改为 noindex 404；尺寸表 / 品牌页 CTA / 首页 CTA 已改成真实 `<a href>`。`/shop` 的 `Which size?` / `Buying in the US?` 目前是链接块，不是 H2；PDP 的 15L/25L 对比句放在 `What fits` H2 下；`/lunch-bag` 的 FAQ 仍是 16 问，未按建议删到 10 问。
 
 ### 4.2 `/` — 品牌 landing
 
@@ -672,15 +672,17 @@ SKU 页：{容量} {主词} — {1 个差异点} | {品牌}
 
 ## 6. 技术层：SPA 的 8 个真实短板
 
-### 6.1 首屏 HTML 只有一份通用 meta（最高优先级）
+### 6.1 首屏 HTML 只有一份通用 meta（已解决）
 
-现在所有路由的初始 HTML 都是 `index.html` 里的同一份 `<title>`、description、`og:title`、`og:image`；路由切换后由 `applySeo()` 在浏览器里改。Googlebot 能执行 JS，但：
+之前所有路由的初始 HTML 都是 `index.html` 里的同一份 `<title>`、description、`og:title`、`og:image`；路由切换后由 `applySeo()` 在浏览器里改。社交平台、部分 AI 抓取器和 Google 的首次渲染都可能看不到各页 head。
 
-- 社交平台（Facebook / LinkedIn / X）的预览抓取通常不执行 JS → 所有页面分享出去都是首页标题。
-- 部分 AI 抓取器 / 聚合器不执行 JS → 看不到各页的 title、description、JSON-LD。
-- Google 渲染有延迟；title 被改写时，初始 HTML 的旧 title 可能被采用。
+**已落地（2026-12-05）**：`npm run build` 现在依次执行：
 
-**修法**：构建时预渲染 15 条路由（`/`、`/shop`、2 个 PDP、`/lunch-bag`、`/lunch-bag-for-work`、`/little-else`、`/tiktok-shop`、`/sizes`、`/help`、`/story`、`/journal` + 3 篇）。用 Playwright 在 `vite build` 后逐路由截图 HTML，把 `<title>`、meta、canonical、OG、JSON-LD 写进静态文件；客户端路由保留。不要为此换框架。
+1. `vite build` 出客户端产物；
+2. `vite build --ssr src/entry-server.tsx` 出 SSR bundle；
+3. `node scripts/prerender.mjs` 用 `renderToString` 把 15 条公开路由写成 `dist/<route>/index.html`，并把 `seoForPath()` 生成的 title / description / canonical / OG / JSON-LD 注入 `<!-- SEO_START -->` 区块。
+
+`wrangler.jsonc` 用 `html_handling: "drop-trailing-slash"`：`/lunch-bag` 直接读 `dist/lunch-bag/index.html`，`/lunch-bag/` 307 到无尾斜杠版本。`src/main.tsx` 对已有静态 HTML 用 `hydrateRoot`，没有则回退到 `createRoot`。新增页面时同步 `scripts/prerender.mjs` 的路由表。
 
 ### 6.2 未知路由是 soft 404
 
@@ -705,7 +707,7 @@ SKU 页：{容量} {主词} — {1 个差异点} | {品牌}
 
 ### 6.5 `og:image` 与静态 head 不一致
 
-`index.html` 的 `og:image` 是 `/images/og.jpg`，各页 JS 会改；不执行 JS 的抓取器只看到首页图。预渲染一并解决。另：`og:image` 建议 1200×630，且每页有独立图（PDP 用产品图）。
+预渲染后每页静态 HTML 都有自己的 `og:image`（PDP 用产品图，其余用 `/images/og-lunch-bag.jpg` 或 `/images/og.jpg`）。建议保持 1200×630。
 
 ### 6.6 `/shop` 与 `/` 的文案承诺了未上架品类
 
@@ -730,7 +732,7 @@ Google 的 logo 指引建议可抓取的位图（PNG/JPG），至少 112×112；
 | 第 1 周 | 改 `/`、`/shop`、`/sizes`、`/help` 的 title1 / title2（§4） | 4 个页面的 head 与首段 | 4 个 URL 的 title/desc 唯一；GSC 抓取无异常 |
 | 第 1 周 | PDP 补 `Product` + `BreadcrumbList` | 2 个 SKU 页有 schema | Rich Results Test 通过 |
 | 第 2 周 | 修 soft 404；按钮改链接；sitemap 加 lastmod | 技术项清零 | `/foo` 不再返回首页 200 |
-| 第 3–4 周 | 预渲染 15 条路由 | 静态 head | `curl` 直接看到各页 title/OG |
+| 第 3–4 周 | ~~预渲染 15 条路由~~（已完成） | 静态 head + body | `curl` 直接看到各页 title/OG/H1 |
 | 第 5–8 周 | Journal 第 1–3 篇（护士 / 保冷 / 15L vs 25L） | 3 篇 + Article schema | GSC 收录；内链到 hub / SKU |
 | 第 9–12 周 | 产品命名；Journal 第 4–6 篇；`/help` FAQ 重组 | 命名上线、3 篇 | 品牌词 + 产品名词有曝光 |
 | 90 天后 | 看 GSC query：`15l`、`peva`、`cold`、`wipe clean`、`durable`、`nurse` | 决定是否加 `/insulated-lunch-bag` 专题 | 不与 `/lunch-bag` 自噬 |
