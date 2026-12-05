@@ -142,7 +142,7 @@ npm run preview
 Cloudflare 现在把 Git 导入的静态站部署成 **Worker + Static Assets**：构建日志里跑的是 `wrangler deploy`，API 是 `workers/scripts/...`，不是旧版 Pages 的 `wrangler pages deploy`。仓库已带好：
 
 - `wrangler.jsonc`：`assets.directory = ./dist`，`not_found_handling = "single-page-application"`，未命中的路径回退到 `index.html`。
-- `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy；`/sitemap.xml`、`/robots.txt` 固定 `Content-Type`，避免 SPA 回退把 XML 当 HTML 返回。
+- `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy；`/sitemap.xml` 固定 `Content-Type` 且 `Cache-Control: no-store`（和 andrew 项目的 `cf-cache-status: DYNAMIC` 对齐，避免 Cloudflare 缓存旧响应）；`/robots.txt` 固定 `Content-Type`。
 - `public/_redirects`：只放 `/sitemap`、`/sitemap.xml/`、`/sitemap_index.xml` 等别名到 `/sitemap.xml` 的 301，防止写错 sitemap 地址时被 SPA 回退成 HTML 200。
 - `.nvmrc`：Node 22，避免构建镜像默认版本过低。
 
