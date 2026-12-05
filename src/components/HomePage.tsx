@@ -44,9 +44,16 @@ export function HomePage({ onShop }: Props) {
               <h1 id="home-title" className="brand-hero-title">
                 Accessories for the hours in between.
               </h1>
-              <button className="brand-hero-link" onClick={onShop}>
+              <a
+                className="brand-hero-link"
+                href="/shop"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onShop();
+                }}
+              >
                 Shop the collection <ArrowRight size={15} />
-              </button>
+              </a>
             </div>
             <p className="brand-hero-tagline">The little else is the point.</p>
           </div>
@@ -64,10 +71,13 @@ export function HomePage({ onShop }: Props) {
 
       <section className="home-categories" aria-labelledby="home-categories-title">
         <header className="home-categories-head" data-reveal>
+          <h2 className="sr-only">The collection</h2>
           <p className="eyebrow" id="home-categories-title">
             The collection
           </p>
-          <p className="home-categories-note">Lunch · Yoga · One-pieces</p>
+          <p className="home-categories-note">
+            Lunch now · Yoga and one-pieces in development
+          </p>
         </header>
 
         <div className="category-grid" data-reveal-group>

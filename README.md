@@ -74,10 +74,11 @@
 ## SEO
 
 - `/little-else`、`/lunch-bag`、`/lunch-bag-for-work` 与 `/tiktok-shop` 各自有独立 `title`、description、canonical、Open Graph；页面本身不是重复的 Shop/Story。`/lunch-bag-for-work` 只收工作/轮班场景，不复述 `/lunch-bag` 的保温与清洁全文；`/tiktok-shop` 是 TikTok Shop 购买落地页，不复述午餐包规格。
-- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；工作场景页 WebPage + FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
-- 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。
+- 结构化数据：品牌页 Organization + WebSite + WebPage + FAQPage；午餐包页 Product（含 15L / 25L 两个 size variants，各含三色价格区间）+ FAQPage + BreadcrumbList；两个 PDP（`/shop/lunch-bag-15l`、`/shop/lunch-bag-25l`）Product（3 个颜色 Offer）+ BreadcrumbList；工作场景页 WebPage + FAQPage + BreadcrumbList；TikTok Shop 页 WebPage + ItemList + FAQPage + BreadcrumbList。
+- 开发与客户端导航都通过 DOM 更新 head；这是纯前端站点，没有服务端注入，爬虫需要执行 JS 才能看到各页的 title、description、canonical 和 schema。未知路由渲染 404 页面并输出 `noindex,follow`，不再把首页当成 200 返回。
 - `public/sitemap.xml`、`public/robots.txt` 是静态文件，随构建原样发布；sitemap 覆盖所有可直达路由。当前正式域名为 `littleelse.club`；sitemap / robots 已按它写死，`VITE_SITE_URL` 也应为 `https://littleelse.club`。
 - 品牌词 / 品类词的分层、页面映射与待确认数据见 `docs/seo-keywords.md`；284 词的扩展库、场景词矩阵与新增页面计划见 `docs/keyword-expansion.md`。
+- 关键词的五层分类、一个意图一个 owner URL、title1（H1）/ title2（H2）/ 句子内容规范与逐页 Copy Deck 见 `docs/seo-content-structure.md`；完整词表见 `docs/keywords-v3.csv`（401 条：v2 284 + v3 117；含批次 / 层级 / 漏斗 / 句子槽位 / 句式）；v2 基线保留在 `docs/keywords-v2.csv`。
 - FAQ 内容与 JSON-LD 来自同一份 `shared/seo.ts`，避免页面与 schema 不一致；不添加虚构评分、评价或认证。
 
 SEO 页截图见 `docs/qa/desktop-seo-brand.jpg`、`docs/qa/desktop-seo-lunch.jpg`、`docs/qa/desktop-tiktok-shop.jpg`；TikTok Shop 页另有 `docs/qa/desktop-tiktok-shop-full.jpg` 与 `docs/qa/mobile-tiktok-shop.jpg`。
@@ -141,7 +142,8 @@ npm run preview
 Cloudflare 现在把 Git 导入的静态站部署成 **Worker + Static Assets**：构建日志里跑的是 `wrangler deploy`，API 是 `workers/scripts/...`，不是旧版 Pages 的 `wrangler pages deploy`。仓库已带好：
 
 - `wrangler.jsonc`：`assets.directory = ./dist`，`not_found_handling = "single-page-application"`，未命中的路径回退到 `index.html`。
-- `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy。
+- `public/_headers`：`/assets/*` 长缓存，其余路径加 `nosniff` 与 Referrer-Policy；`/sitemap.xml`、`/robots.txt` 固定 `Content-Type`，避免 SPA 回退把 XML 当 HTML 返回。
+- `public/_redirects`：只放 `/sitemap`、`/sitemap.xml/`、`/sitemap_index.xml` 等别名到 `/sitemap.xml` 的 301，防止写错 sitemap 地址时被 SPA 回退成 HTML 200。
 - `.nvmrc`：Node 22，避免构建镜像默认版本过低。
 
 **不要**再往 `_redirects` 写 `/* /index.html 200`：Static Assets 会把 `/index.html` 规范化成 `/index`，再被 `/*` 命中，部署时直接报 `Invalid _redirects configuration ... [code: 100324]`。SPA 回退已经由 `not_found_handling` 负责。
@@ -183,6 +185,37 @@ npx wrangler deploy
 2. 构建产物里确认 `/sitemap.xml` 返回 XML、`/robots.txt` 返回文本。
 3. 直接访问深层路由不 404，刷新不丢页面。
 4. HTTPS 由 Cloudflare 自动处理，不需要额外配置。
+
+### sitemap 抓取排查（Search Console 显示 "Couldn't fetch"）
+
+先分清两件事：**文件本身能不能取到**，和 **Google 有没有处理它**。
+
+```sh
+npm run check:sitemap
+# 默认检查 https://littleelse.club/sitemap.xml；
+# 也可以指定本地预览：npm run check:sitemap -- http://127.0.0.1:4173/sitemap.xml
+```
+
+这个脚本用 Googlebot UA 请求，检查 HTTP 状态、`Content-Type`、XML 声明、`<loc>` 数量、`lastmod` 数量；加 `--all` 会逐个 HEAD 检查 sitemap 里的 URL。
+
+**按这个顺序查：**
+
+1. **线上是不是最新构建。** 当前 `public/sitemap.xml` 是 15 个 URL + 15 个 `lastmod`（1468 字节）；如果线上还是 1033 字节、0 个 `lastmod`，说明没有部署最新提交。Cloudflare 只认 Git 仓库里的文件，`public/sitemap.xml` 要先 commit + push。
+2. **www 是否存在。** `www.littleelse.club` 目前 DNS 直接 NXDOMAIN。如果 Search Console 提交的是 `https://www...`，Google 一定抓不到。按 Cloudflare 的 [www → apex 指南](https://developers.cloudflare.com/pages/how-to/www-redirect/) 加一条 `A www`（Proxied）和 Bulk Redirect（`www.littleelse.club` → `https://littleelse.club`，301，保留路径和 query），或者在 Pages/Workers 的 Custom domains 里加 `www` 后再跳转。
+3. **HTTP 是否强制 HTTPS。** `http://littleelse.club/sitemap.xml` 现在返回 200，不会 301 到 HTTPS。Cloudflare → SSL/TLS → Edge Certificates → **Always Use HTTPS** 打开。
+4. **Search Console 提交的是哪个 URL。** 只提交 `https://littleelse.club/sitemap.xml`：不要 `www`、不要 `http://`、不要结尾斜杠。最好用 **Domain property**（`littleelse.club`，DNS TXT 已验证），而不是单独的 `https://www...` URL-prefix property。
+5. **Cloudflare 有没有拦 Googlebot。** Dashboard → Security → Events，筛选 `Googlebot` + `/sitemap.xml`，看是 Allowed、Challenged 还是 Blocked；Security → Bots 里确认 Verified bots 允许。用 curl 带 Googlebot UA 得到 200，不等于真实 Googlebot IP 一定不被 WAF 挑战。
+6. **部署后清缓存。** Cloudflare → Caching → Purge Cache → 指定 `/sitemap.xml` 和 `/robots.txt`；然后再到 Search Console 删除旧 sitemap、重新提交，24–72 小时后再看。
+7. **GSC 的 "Couldn't fetch" 不等于 XML 写错。** Google 官方说它表示“还没取到 sitemap 文件”，但在 Cloudflare Pages / Workers 上，它经常只是“还没处理”的中间状态；Google 会重试几天，失败多次后停止。真正抓取失败时，详情页会给出更具体的错误（404、5xx、robots、格式等）。先按 1–6 排除，再用 URL Inspection → Test Live URL 看 Googlebot 的实际抓取结果。
+
+参考：[Search Console Sitemaps report](https://support.google.com/webmasters/answer/7451001)、[Google Sitemaps 构建要求](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)、[Cloudflare www → apex](https://developers.cloudflare.com/pages/how-to/www-redirect/)、[Cloudflare `_headers`](https://developers.cloudflare.com/pages/configuration/headers/)。
+
+### 上线前检查
+
+1. `VITE_SITE_URL`、`public/sitemap.xml`、`public/robots.txt` 三处域名保持一致（当前写的是 `littleelse.club`）。
+2. 构建产物里确认 `/sitemap.xml` 返回 XML、`/robots.txt` 返回文本；`npm run check:sitemap -- <预览地址>` 应通过。
+3. 直接访问深层路由不 404，刷新不丢页面。
+4. HTTPS 由 Cloudflare 自动处理；同时打开 Always Use HTTPS，并把 `www` 301 到 apex。
 
 ## 目录
 

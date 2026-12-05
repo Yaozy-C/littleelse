@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { brandSeo, seoPages, tiktokShopSeo, workLunchBagSeo } from "../shared/seo.ts";
+import { brandSeo, lunchBagSeo, productSeo, seoPages, tiktokShopSeo, workLunchBagSeo } from "../shared/seo.ts";
+import { products } from "../shared/catalog.ts";
 import { TIKTOK_PROFILE_URL, TIKTOK_SHOP_STORE_URL } from "../shared/tiktok-shop.ts";
 
 type GraphNode = Record<string, unknown> & { "@type"?: string };
@@ -50,4 +51,36 @@ test("the work lunch bag page targets commutes, desk days and 12-hour shifts", (
   const webpage = graph.find((node) => node["@type"] === "WebPage");
   assert.equal(webpage?.name, "Lunch bag for work");
   assert.ok(seoPages.includes("/lunch-bag-for-work"));
+});
+
+test("the lunch bag page leads with the leak-proof promise", () => {
+  const seo = lunchBagSeo("https://littleelse.club/");
+  assert.equal(
+    seo.title,
+    "Insulated Lunch Bag 15L & 25L | Leak-Proof, Wipe-Clean",
+  );
+  assert.match(seo.description, /leak-proof PEVA/);
+});
+
+test("each PDP carries Product and BreadcrumbList schema with three colour offers", () => {
+  const product = products.find((item) => item.id === "lunch-bag-15l");
+  assert.ok(product);
+  const seo = productSeo("https://littleelse.club/", product);
+  assert.equal(seo.canonical, "https://littleelse.club/shop/lunch-bag-15l");
+  assert.match(seo.title, /^15L Insulated Lunch Bag/);
+
+  const graph = graphOf(seo.jsonLd);
+  assert.deepEqual(
+    graph.map((node) => node["@type"]),
+    ["Product", "BreadcrumbList"],
+  );
+  const schemaProduct = graph.find((node) => node["@type"] === "Product");
+  const offers = schemaProduct?.offers as Record<string, unknown>[];
+  assert.equal(offers.length, 3);
+  assert.deepEqual(
+    offers.map((offer) => offer.sku),
+    ["LE-LB-15-BLACK", "LE-LB-15-GREY", "LE-LB-15-NAVY"],
+  );
+  const breadcrumb = graph.find((node) => node["@type"] === "BreadcrumbList");
+  assert.equal((breadcrumb?.itemListElement as unknown[]).length, 3);
 });

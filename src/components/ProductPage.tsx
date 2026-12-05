@@ -11,6 +11,7 @@ import { FaqList } from "./Faq";
 import { ProductImage, type ProductView } from "./ProductImage";
 import { AccessoryProductPage } from "./AccessoryProductPage";
 import { SizeTable } from "./SizeTable";
+import { SeoLink } from "./SeoLink";
 
 type Props = {
   products: Product[];
@@ -255,7 +256,15 @@ export function ProductPage({
       <section className="pdp-section" aria-labelledby="pdp-size-title" data-reveal>
         <div className="pdp-section-head">
           <p className="eyebrow">The range</p>
-          <h2 id="pdp-size-title">Two sizes, one shape.</h2>
+          <h2 id="pdp-size-title">What fits in the {product.size} lunch bag?</h2>
+          <p>
+            The 15L holds a lunchbox, a 500 ml bottle and a snack; the 25L holds
+            two lunchboxes, a 1 litre bottle and fruit.{" "}
+            <SeoLink href="/sizes" onNav={onNav}>
+              Compare 15L and 25L
+            </SeoLink>
+            .
+          </p>
         </div>
         <SizeTable
           products={lunchProducts}

@@ -52,11 +52,10 @@ export function SizeGuide({
     <main className="page">
       <section className="page-hero" data-reveal-group>
         <p className="eyebrow" data-reveal>Size guide</p>
-        <h1 data-reveal>Find your size.</h1>
+        <h1 data-reveal>15L or 25L: which lunch bag size do you need?</h1>
         <p className="page-hero-lede" data-reveal>
-          Two sizes, one shape. Measured in lunches rather than litres, because that
-          is how you actually decide. Start with the 15L unless the day says
-          otherwise.
+          Two sizes, one shape. The difference is how much lunch the day asks for.
+          Start with the 15L unless the day says otherwise.
         </p>
       </section>
 
@@ -64,7 +63,7 @@ export function SizeGuide({
         <header className="section-head">
           <p className="eyebrow">The range</p>
           <div className="section-head-main">
-            <h2 id="range-title">The whole range.</h2>
+            <h2 id="range-title">The whole range, side by side.</h2>
             <p>Same shell, same zip, same strap. Only the appetite changes.</p>
           </div>
         </header>
@@ -75,7 +74,7 @@ export function SizeGuide({
         <header className="section-head" data-reveal>
           <p className="eyebrow">The pack test</p>
           <div className="section-head-main">
-            <h2 id="notes-title">What actually goes in.</h2>
+            <h2 id="notes-title">What actually fits in each size.</h2>
             <p>
               Sized around a real lunch, not a spec sheet. Here is what each one
               is built to hold with the zip closed.
@@ -113,7 +112,7 @@ export function SizeGuide({
       <section className="measure-section" aria-labelledby="measure-title" data-reveal-group>
         <div className="measure-copy" data-reveal>
           <p className="eyebrow">The numbers</p>
-          <h2 id="measure-title">How to measure.</h2>
+          <h2 id="measure-title">How to measure your lunch bag.</h2>
           <p>
             Dimensions are external, width × depth × height, measured with the bag
             closed and the handles down. Allow a couple of centimetres if you are
@@ -134,7 +133,7 @@ export function SizeGuide({
         <header className="section-head" data-reveal>
           <p className="eyebrow">In use</p>
           <div className="section-head-main">
-            <h2 id="scenarios-title">Choose the day.</h2>
+            <h2 id="scenarios-title">Choose the day: work, gym, travel.</h2>
           </div>
         </header>
         <div className="scenario-grid" data-reveal-group>

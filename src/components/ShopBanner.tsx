@@ -23,9 +23,13 @@ export function ShopBanner({ filter, onFilter, counts }: Props) {
     counts["one-pieces"] > 0 ? "one-pieces" : "",
   ].filter(Boolean);
   const list = names.join(", ");
-  const lede = list
-    ? `${list.charAt(0).toUpperCase()}${list.slice(1)}. Objects for the hours in between.`
-    : "Objects for the hours in between.";
+  const onlyLunch =
+    counts["lunch-bags"] > 0 && counts.yoga === 0 && counts["one-pieces"] === 0;
+  const lede = onlyLunch
+    ? "Two sizes, three colours, one shape: the insulated lunch bag, in 15L and 25L."
+    : list
+      ? `${list.charAt(0).toUpperCase()}${list.slice(1)}. Objects for the hours in between.`
+      : "Objects for the hours in between.";
 
   return (
     <header className="shop-masthead" data-reveal-group>
@@ -35,11 +39,7 @@ export function ShopBanner({ filter, onFilter, counts }: Props) {
       </div>
 
       <div className="shop-masthead-grid">
-        <h1 data-reveal>
-          The
-          <br />
-          collection.
-        </h1>
+        <h1 data-reveal>The lunch bag collection.</h1>
 
         <div className="shop-masthead-aside" data-reveal>
           <p className="shop-masthead-lede">{lede}</p>

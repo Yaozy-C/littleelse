@@ -17,10 +17,11 @@ export function HelpPage() {
           <p className="help-masthead-meta">Little Else — Care</p>
         </div>
         <div className="help-masthead-grid">
-          <h1 data-reveal>Help, plainly.</h1>
+          <h1 data-reveal>Lunch bag care, plainly.</h1>
           <div className="help-masthead-aside" data-reveal>
             <p>
-              Shipping, returns, care. The answers, without the policy maze.
+              Cleaning, food safety, shipping and returns — the answers without
+              the policy maze.
             </p>
             <a className="inline-link" href="mailto:hello@littleelse.com">
               hello@littleelse.com
@@ -38,7 +39,7 @@ export function HelpPage() {
           </button>
         ))}
         <button data-reveal onClick={() => jump("faq")}>
-          <span>06</span>
+          <span>{String(helpSections.length + 1).padStart(2, "0")}</span>
           <strong>Questions</strong>
           <ArrowRight size={18} />
         </button>

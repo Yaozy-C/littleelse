@@ -4,6 +4,7 @@ export type SeoData = {
   canonical: string;
   image: string;
   type?: string;
+  robots?: string;
   jsonLd?: object;
 };
 
@@ -35,7 +36,7 @@ export function applySeo(data: SeoData) {
   canonical.href = data.canonical;
 
   setMeta("name", "description", data.description);
-  setMeta("name", "robots", "index,follow");
+  setMeta("name", "robots", data.robots || "index,follow");
   setMeta("property", "og:title", data.title);
   setMeta("property", "og:description", data.description);
   setMeta("property", "og:type", data.type || "website");

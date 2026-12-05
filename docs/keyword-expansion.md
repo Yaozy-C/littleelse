@@ -1,5 +1,7 @@
 # 关键词扩展库 v1 — Little Else（午餐包）
 
+> 上层结构（五层分类 / 一个意图一个 owner / title1 / title2 / 逐页 Copy Deck）见 `docs/seo-content-structure.md`；完整词表见 `docs/keywords-v3.csv`（401 条；v2 基线 284 条保留在 `docs/keywords-v2.csv`）。
+
 > 范围：`littleelse.club` 的午餐包品类（15L / 25L × Black / Grey / Navy），市场为美国英语。
 > 词表来源：以 Google 自动补全（`hl=en&gl=us`）实抓的 168 组查询、去重后 1,237 条真实查询为底表，再补品牌词、拼写变体和组合词，按站内商品事实逐条筛过；**搜索量和 KD 未接 Semrush，CSV 里留了两列空白给你回填**。
 > 事实边界沿用 `docs/seo-keywords.md`：PEVA 防漏内衬、Oxford 布、可拆肩带、前袋 + 侧网袋、15L / 25L、三色、$13.37 起。
@@ -628,7 +630,7 @@ FAQ 八问（直接吃长尾）：
 ## 9. 文件说明
 
 - 本文：`docs/keyword-expansion.md`
-- 词表：`docs/keywords-little-else.csv`（284 行，UTF-8 BOM，Excel 直接打开；含 `月搜索量` / `KD` 两列空位）
+- 词表：`docs/keywords-little-else.csv`（284 行，UTF-8 BOM，Excel 直接打开；含 `月搜索量` / `KD` 两列空位）；v2 重排 284 行见 `docs/keywords-v2.csv`；v3 增补后 401 行见 `docs/keywords-v3.csv`
 - 旧版分层与页面映射：`docs/seo-keywords.md`（本文不替代它，只做扩展）
 
 ## 附：自动补全里捞到、但暂不主推的候选

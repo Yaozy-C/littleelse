@@ -1,5 +1,7 @@
 # SEO 关键词地图 — Little Else 午餐包
 
+> 上层结构（五层分类 / 一个意图一个 owner / title1 / title2 / 逐页 Copy Deck）见 `docs/seo-content-structure.md`；完整词表见 `docs/keywords-v3.csv`（401 条；v2 基线 284 条保留在 `docs/keywords-v2.csv`）。
+
 > 范围：站内 `/lunch-bag`（品类落地页）、`/little-else`（品牌落地页）与 `/tiktok-shop`（TikTok Shop 购买落地页）。
 > 真实商品事实（取自品牌 TikTok Shop 商品页）：**15L / 25L、Black / Grey / Navy 三色、防漏 PEVA 内衬、Oxford 布、可拆可调肩带、前袋 + 网袋，$13.37–$16.99**。
 > 市场语言：美国英语（TikTok Shop US 为主要成交场）。
@@ -81,24 +83,30 @@
 
 | 页面 | 主词 | 支撑词 | Title（已上线） |
 | --- | --- | --- | --- |
-| `/lunch-bag` | insulated lunch bag | 保温、15L / 25L、durable、wipe clean、leak-proof、PEVA | `Insulated Lunch Bag 15L & 25L \| Cold, Wipe-Clean, Durable` |
+| `/lunch-bag` | insulated lunch bag | 保温、15L / 25L、durable、wipe clean、leak-proof、PEVA | `Insulated Lunch Bag 15L & 25L \| Leak-Proof, Wipe-Clean` |
 | `/lunch-bag-for-work` | lunch bag for work | commute、desk day、12-hour shift、night shift、nurse、teacher、construction | `Lunch Bag for Work: 15L & 25L, Leak-Proof \| Little Else` |
 | `/little-else` | little else | little else lunch bag、品牌实体 | `Little Else \| Insulated Lunch Bags, 15L & 25L` |
-| `/shop` | insulated lunch bag | 15L / 25L、3 colours | `Shop Insulated Lunch Bags, 15L & 25L — Little Else` |
-| `/shop/lunch-bag-15l` | 15L insulated lunch bag | PEVA、strap、pockets | `15L Insulated Lunch Bag \| Little Else` |
-| `/shop/lunch-bag-25l` | 25L insulated lunch bag | large、packing for two | `25L Insulated Lunch Bag \| Little Else` |
-| `/sizes` | 15L vs 25L lunch bag | capacity、what fits | `15L vs 25L Lunch Bag: Size Guide — Little Else` |
-| `/help` | PEVA lining care | food safety、insulation limits | `Help & policies — Little Else` |
+| `/shop` | lunch bag collection | 15L / 25L、3 colours、shop lunch bags | `Shop Lunch Bags — 15L & 25L \| Little Else` |
+| `/shop/lunch-bag-15l` | 15L insulated lunch bag | PEVA、strap、pockets | `15L Insulated Lunch Bag — Leak-Proof PEVA \| Little Else` |
+| `/shop/lunch-bag-25l` | 25L insulated lunch bag | large、packing for two | `25L Insulated Lunch Bag — Large, Leak-Proof \| Little Else` |
+| `/sizes` | 15L vs 25L lunch bag | capacity、what fits、dimensions | `15L vs 25L Lunch Bag: Which Size? — Little Else` |
+| `/help` | how to clean insulated lunch bag | PEVA care、smell、machine wash、ice pack | `Lunch Bag Care: Cleaning, Smells, Ice Packs — Little Else` |
 | `/tiktok-shop` | little else tiktok shop | TikTok Shop lunch bag、US、15L / 25L | `Little Else TikTok Shop \| Insulated Lunch Bag 15L & 25L` |
 
 **Meta description（当前）**
 
-- `/lunch-bag`：`Insulated lunch bags in 15L and 25L: leak-proof, wipe-clean PEVA lining, structured base, removable strap. Keeps lunch cold or warm on the commute. From $13.`
+- `/lunch-bag`：`Insulated lunch bags in 15L and 25L: leak-proof PEVA lining, wipe-clean inside, structured base, removable strap. Cold or warm on the commute. From $13.`
 - `/little-else`：`Little Else is an accessories label for the hours in between. The first object is an insulated lunch bag in 15L and 25L, with a leak-proof PEVA lining, in three colours.`
 
 ## 3. 已落地的改动
 
-**本轮（保温 / 容量 / 耐用 / 易清洗）**
+**本轮（2026-12-05，内容结构 v2 + 关键词 v3）**
+
+- `/lunch-bag`、`/shop`、`/sizes`、`/help` 与两个 PDP 的 title / H1 / meta description 按 `docs/seo-content-structure.md` §4 落地；`/lunch-bag` H1 改为 `The insulated lunch bag, in 15L and 25L.`，`/sizes` H1 改为 `15L or 25L: which lunch bag size do you need?`。
+- PDP 补 `Product`（3 个颜色 Offer）+ `BreadcrumbList`；未知路由渲染 404 并输出 `noindex,follow`；sitemap 加 `lastmod`；尺寸表、品牌页 CTA、首页 CTA 改为真实 `<a href>`。
+- 关键词从 284 扩到 401（v3 +117），完整表 `docs/keywords-v3.csv`；新增颜色、容量、结构、职业、清洁、礼物、对比、下一品类等长尾。
+
+**上一轮（保温 / 容量 / 耐用 / 易清洗）**
 
 - `shared/seo.ts`：`/lunch-bag` title 改为 `Insulated Lunch Bag 15L & 25L | Cold, Wipe-Clean, Durable`；description 补 `wipe-clean`、`structured base`、`cold or warm`；FAQ 新增 6 问（冷藏时长、热食保温、升数选择、耐用、机洗、异味）；Product schema 增加 `additionalProperty`（Capacity / Insulation / Cleaning / Durability），`offers.itemCondition` 与 variant Dimensions。
 - `src/components/LunchBagSeoPage.tsx`：按四类卖点重排为 `Insulation`、`Capacity`、`What fits`、`Durability`、`Cleaning` 五段；保温写“减缓温度变化 + 冰袋 / 热袋用法”，耐用写 Oxford、结构底座、宽拉链、PEVA，清洁写四步法与不可机洗；图片 alt 补 `wipe-clean`、`commute` 等场景词。

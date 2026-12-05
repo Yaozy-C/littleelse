@@ -1,0 +1,6 @@
+# Sitemap aliases: never let a mistyped sitemap URL fall through to the SPA HTML.
+/sitemap /sitemap.xml 301
+/sitemap.xml/ /sitemap.xml 301
+/sitemap_index.xml /sitemap.xml 301
+/sitemap-index.xml /sitemap.xml 301
+/robots.txt/ /robots.txt 301

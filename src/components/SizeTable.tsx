@@ -67,12 +67,16 @@ export function SizeTable({
             </th>
             {sizes.map((product) => (
               <td key={product.id}>
-                <button
+                <a
                   className="text-link"
-                  onClick={() => onOpen(product)}
+                  href={`/shop/${product.id}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onOpen(product);
+                  }}
                 >
                   {product.id === currentId ? "You are here" : `View ${product.size}`}
-                </button>
+                </a>
               </td>
             ))}
           </tr>

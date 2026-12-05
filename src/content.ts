@@ -200,6 +200,38 @@ export const materials = [
 
 export const helpSections = [
   {
+    id: "care",
+    title: "How to clean a PEVA lunch bag.",
+    body: [
+      "Wipe the PEVA lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open, away from direct heat.",
+      "Do not machine wash, bleach or tumble dry. The care label on the bag takes priority over this page.",
+    ],
+  },
+  {
+    id: "smell",
+    title: "How to stop a lunch bag smelling.",
+    body: [
+      "Empty the bag after lunch instead of leaving a container inside overnight, wipe the lining after a spill, and store the bag open and dry.",
+      "For a lingering smell, wipe with mild soap and water, air it open in the shade, and make sure it is completely dry before the next use.",
+    ],
+  },
+  {
+    id: "machine-wash",
+    title: "Can it go in the washing machine?",
+    body: [
+      "No. Machine washing can distort the insulated body and the structured base.",
+      "Wipe the PEVA lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open. Do not bleach or tumble dry.",
+    ],
+  },
+  {
+    id: "food-safety",
+    title: "Ice packs and food safety.",
+    body: [
+      "The insulated body and PEVA lining slow the change in temperature through a normal commute, but this is not a hard cooler.",
+      "Use an ice pack or heat pack for long days, start with food that is already cold or hot, keep the bag out of direct sun, and follow normal food-safety guidance for anything perishable.",
+    ],
+  },
+  {
     id: "shipping",
     title: "Shipping",
     body: [
@@ -216,21 +248,6 @@ export const helpSections = [
     ],
   },
   {
-    id: "care",
-    title: "Care",
-    body: [
-      "Wipe the PEVA lining with a damp cloth and mild soap, hand wash when it needs more, and air dry the bag open, away from direct heat.",
-      "Do not machine wash, bleach or tumble dry. The care label on the bag takes priority over this page.",
-    ],
-  },
-  {
-    id: "food-safety",
-    title: "Food & insulation",
-    body: [
-      "The insulated body and PEVA lining slow the change in temperature through a normal commute, but this is not a hard cooler. Use an ice pack or heat pack for long days, and follow normal food-safety guidance for anything perishable.",
-    ],
-  },
-  {
     id: "orders",
     title: "Orders & payment",
     body: [
@@ -239,6 +256,7 @@ export const helpSections = [
     ],
   },
 ];
+
 
 export const brandManifesto = {
   line: "The main thing gets you through the day. The little else makes it yours.",

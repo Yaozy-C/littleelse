@@ -15,7 +15,8 @@ export type RouteName =
   | "tiktok-shop"
   | "product"
   | "sizes"
-  | "help";
+  | "help"
+  | "not-found";
 
 const navItems: { label: string; path: string; name: RouteName }[] = [
   { label: "Shop", path: "/shop", name: "shop" },

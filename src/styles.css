@@ -3032,7 +3032,7 @@ dialog.quick-view::backdrop {
     align-items: start;
     padding: 28px 0 34px;
   }
-  .shop-masthead h1 { font-size: clamp(64px, 15vw, 96px); }
+  .shop-masthead h1 { font-size: clamp(44px, 12.5vw, 64px); }
   .shop-masthead-aside {
     justify-self: start;
     max-width: none;
@@ -3092,7 +3092,7 @@ dialog.quick-view::backdrop {
   .home-feature-actions { gap: 18px; }
   .shop-masthead { padding-top: 10px; }
   .shop-masthead-top { padding-bottom: 12px; }
-  .shop-masthead h1 { font-size: clamp(56px, 16vw, 72px); }
+  .shop-masthead h1 { font-size: clamp(42px, 12vw, 56px); }
   .shop-masthead-grid { padding: 24px 0 30px; gap: 24px; }
   .shop-masthead-lede { font-size: 14px; }
   .shop-index button { font-size: 15px; }
@@ -4006,7 +4006,7 @@ dialog.quick-view::backdrop {
     align-items: start;
     padding: 28px 0 34px;
   }
-  .shop-masthead h1 { font-size: clamp(64px, 15vw, 96px); }
+  .shop-masthead h1 { font-size: clamp(44px, 12.5vw, 64px); }
   .shop-masthead-aside {
     justify-self: start;
     max-width: none;
@@ -4023,7 +4023,7 @@ dialog.quick-view::backdrop {
 @media (max-width: 620px) {
   .shop-masthead { padding-top: 10px; }
   .shop-masthead-top { padding-bottom: 12px; }
-  .shop-masthead h1 { font-size: clamp(56px, 16vw, 72px); }
+  .shop-masthead h1 { font-size: clamp(42px, 12vw, 56px); }
   .shop-masthead-grid { padding: 24px 0 30px; gap: 24px; }
   .shop-masthead-lede { font-size: 14px; }
   .shop-index button { font-size: 15px; }

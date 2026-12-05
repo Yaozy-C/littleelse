@@ -1,4 +1,4 @@
-import { fromPrice, sortProducts, products } from "./catalog";
+import { fromPrice, sortProducts, products, type Product } from "./catalog";
 import { TIKTOK_PROFILE_URL, TIKTOK_SHOP_STORE_URL } from "./tiktok-shop";
 
 export type SeoFaq = { question: string; answer: string };
@@ -285,8 +285,8 @@ export function lunchBagSeo(site: string) {
     ...sorted.flatMap((product) => product.variants.map((variant) => variant.price)),
   );
   return {
-    title: "Insulated Lunch Bag 15L & 25L | Cold, Wipe-Clean, Durable",
-    description: `Insulated lunch bags in 15L and 25L: leak-proof, wipe-clean PEVA lining, structured base, removable strap. Keeps lunch cold or warm on the commute. From $${(low / 100).toFixed(0)}.`,
+    title: "Insulated Lunch Bag 15L & 25L | Leak-Proof, Wipe-Clean",
+    description: `Insulated lunch bags in 15L and 25L: leak-proof PEVA lining, wipe-clean inside, structured base, removable strap. Cold or warm on the commute. From $${(low / 100).toFixed(0)}.`,
     canonical: url,
     image: abs(site, "/images/og-lunch-bag.jpg"),
     type: "product",
@@ -502,6 +502,106 @@ export function tiktokShopSeo(site: string) {
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: abs(site, "/") },
             { "@type": "ListItem", position: 2, name: "TikTok Shop", item: url },
+          ],
+        },
+      ],
+    },
+  };
+}
+
+
+export function productSeo(site: string, product: Product) {
+  const url = abs(site, `/shop/${product.id}`);
+  const isLunch = product.category === "lunch-bags";
+  const from = fromPrice(product);
+  const description = isLunch
+    ? product.sizeKey === "15l"
+      ? `The 15L Little Else insulated lunch bag: a lunchbox, a 500 ml bottle and a snack, with a leak-proof PEVA lining and removable strap. From $${(from / 100).toFixed(2)}.`
+      : `The 25L Little Else insulated lunch bag: two lunchboxes, a 1 litre bottle and a full day, with a leak-proof PEVA lining and removable strap. From $${(from / 100).toFixed(2)}.`
+    : product.description;
+  const title = isLunch
+    ? `${product.size} Insulated Lunch Bag — Leak-Proof PEVA | Little Else`
+    : `${product.name} | Little Else`;
+  const images = Array.from(
+    new Set(
+      Object.values(product.images)
+        .flatMap((views) => Object.values(views))
+        .filter((image): image is string => Boolean(image))
+        .concat(product.image),
+    ),
+  );
+  const offers = product.variants.map((variant) => ({
+    "@type": "Offer",
+    sku: `LE-LB-${product.sizeCode}-${variant.id.toUpperCase()}`,
+    name: `${product.size} — ${variant.name}`,
+    price: (variant.price / 100).toFixed(2),
+    priceCurrency: "USD",
+    availability:
+      variant.stock > 0
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    itemCondition: "https://schema.org/NewCondition",
+    url: `${url}?color=${variant.id}`,
+    seller: { "@type": "Organization", name: "Little Else" },
+  }));
+  return {
+    title,
+    description,
+    canonical: url,
+    image: abs(site, product.image),
+    type: "product",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Product",
+          "@id": `${url}#product`,
+          name: isLunch
+            ? `Little Else ${product.size} Insulated Lunch Bag`
+            : product.name,
+          description: product.description,
+          image: images.map((image) => abs(site, image)),
+          sku: `LE-LB-${product.sizeCode}`,
+          brand: { "@type": "Brand", name: "Little Else" },
+          category: isLunch ? "Insulated Lunch Bags" : "Accessories",
+          material: product.material,
+          additionalProperty: [
+            {
+              "@type": "PropertyValue",
+              name: "Capacity",
+              value: `${product.capacityL} L`,
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Dimensions",
+              value: product.dimensions,
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Care",
+              value:
+                "Wipe clean with a damp cloth and mild soap; hand wash; air dry open; do not machine wash or tumble dry",
+            },
+            {
+              "@type": "PropertyValue",
+              name: "Colours",
+              value: product.variants.map((variant) => variant.name).join(", "),
+            },
+          ],
+          offers,
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: abs(site, "/") },
+            { "@type": "ListItem", position: 2, name: "Shop", item: abs(site, "/shop") },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: `${product.size} insulated lunch bag`,
+              item: url,
+            },
           ],
         },
       ],

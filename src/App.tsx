@@ -27,7 +27,7 @@ import { Footer, Header, type RouteName } from "./components/Layout";
 import { useMotionSystem } from "./lib/motion";
 import { applySeo, siteUrl } from "./lib/seo";
 import { getJournalPost } from "./journal";
-import { brandSeo, lunchBagSeo, tiktokShopSeo, workLunchBagSeo } from "../shared/seo";
+import { brandSeo, lunchBagSeo, productSeo, tiktokShopSeo, workLunchBagSeo } from "../shared/seo";
 
 type Panel = "search" | null;
 type Route = { name: RouteName; id?: string; color?: string; slug?: string };
@@ -36,6 +36,7 @@ function parsePath(): Route {
   const raw = window.location.pathname + window.location.search;
   const [pathname, search] = raw.split("?");
   const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/") return { name: "home" };
   if (path.startsWith("/shop/")) {
     return {
       name: "product",
@@ -62,7 +63,7 @@ function parsePath(): Route {
   if (path === "/shop") return { name: "shop" };
   if (path === "/sizes") return { name: "sizes" };
   if (path === "/help") return { name: "help" };
-  return { name: "home" };
+  return { name: "not-found" };
 }
 
 export default function App() {
@@ -142,6 +143,17 @@ export default function App() {
       applySeo(tiktokShopSeo(site));
       return;
     }
+    if (route.name === "not-found" || (route.name === "product" && !routeProduct)) {
+      applySeo({
+        title: "Page not found — Little Else",
+        description:
+          "That page is not here. Shop the insulated lunch bag, compare 15L and 25L, or read the care guide.",
+        canonical: `${site}${window.location.pathname}`,
+        image: `${site}/images/og.jpg`,
+        robots: "noindex,follow",
+      });
+      return;
+    }
 
     const base = {
       canonical: home,
@@ -150,15 +162,7 @@ export default function App() {
     };
 
     if (route.name === "product" && routeProduct) {
-      applySeo({
-        ...base,
-        title:
-          routeProduct.category === "lunch-bags"
-            ? `${routeProduct.size} Insulated Lunch Bag | Little Else`
-            : `${routeProduct.name} | Little Else`,
-        description: routeProduct.description,
-        canonical: `${site}/shop/${routeProduct.id}`,
-      });
+      applySeo(productSeo(site, routeProduct));
       return;
     }
     if (route.name === "journal" && post) {
@@ -174,9 +178,9 @@ export default function App() {
 
     const pages: Record<string, { title: string; description: string; path: string }> = {
       home: {
-        title: "Little Else — The little else is the point.",
+        title: "Little Else — Insulated Lunch Bags, 15L & 25L",
         description:
-          "Little Else is an accessories label for the hours in between: lunch bags, yoga socks and one-pieces.",
+          "Little Else is an accessories label for the hours in between. The insulated lunch bag comes in 15L and 25L, in Black, Grey and Navy. From $13.",
         path: "/",
       },
       story: {
@@ -186,27 +190,27 @@ export default function App() {
         path: "/story",
       },
       journal: {
-        title: "Field notes — Little Else",
+        title: "Field notes on lunch and the hours between — Little Else",
         description:
-          "Notes from the Little Else studio on lunch, yoga, one-pieces and the hours in between.",
+          "Notes from the Little Else studio on lunch, work and the hours in between: what we pack, what we leave out, and how to look after the bag.",
         path: "/journal",
       },
       shop: {
-        title: "Shop Lunch Bags, Yoga Socks & One-Pieces — Little Else",
+        title: "Shop Lunch Bags — 15L & 25L | Little Else",
         description:
-          "The Little Else collection: insulated lunch bags, yoga socks and one-pieces. Filter the collection and add directly to your bag.",
+          "The Little Else lunch bag in 15L and 25L, Black, Grey and Navy. Leak-proof PEVA lining, removable strap, structured base. Buy on TikTok Shop from $13.",
         path: "/shop",
       },
       sizes: {
-        title: "15L vs 25L Lunch Bag: Work, Gym & Travel — Little Else",
+        title: "15L vs 25L Lunch Bag: Which Size? — Little Else",
         description:
-          "Compare the 15L and 25L Little Else lunch bag for work, the gym and travel: capacity, dimensions, what fits in each, and the PEVA lining.",
+          "Compare the 15L and 25L Little Else lunch bag: capacities, dimensions, what fits in each, and which size to take for work, the gym and travel.",
         path: "/sizes",
       },
       help: {
-        title: "Help & policies — Little Else",
+        title: "Lunch Bag Care: Cleaning, Smells, Ice Packs — Little Else",
         description:
-          "Shipping, returns, care, food safety and TikTok Shop payment information for Little Else.",
+          "How to clean a PEVA lunch bag, stop it smelling, use an ice pack and store it. Care, food-safety notes and policies for the Little Else insulated lunch bag.",
         path: "/help",
       },
     };
@@ -263,7 +267,8 @@ export default function App() {
   const currentNav: RouteName =
     route.name === "product" ||
     route.name === "tiktok-shop" ||
-    route.name === "work-lunch-bag"
+    route.name === "work-lunch-bag" ||
+    route.name === "not-found"
       ? "shop"
       : route.name;
   const routeKey = [route.name, route.id, route.slug].filter(Boolean).join(":");
@@ -327,7 +332,6 @@ export default function App() {
         <LunchBagSeoPage
           products={products}
           onShop={goShop}
-          onOpen={openProduct}
           onNav={navigate}
         />
       ) : route.name === "work-lunch-bag" ? (
@@ -338,6 +342,22 @@ export default function App() {
         />
       ) : route.name === "tiktok-shop" ? (
         <TikTokShopPage products={products} onNav={navigate} />
+      ) : route.name === "not-found" ? (
+        <main className="not-found">
+          <p className="eyebrow">404</p>
+          <h1>That page is not here.</h1>
+          <p>The link may be old. The lunch bag is still where it was.</p>
+          <a
+            className="button"
+            href="/shop"
+            onClick={(event) => {
+              event.preventDefault();
+              goShop();
+            }}
+          >
+            Shop the lunch bag <ArrowRight size={15} />
+          </a>
+        </main>
       ) : route.name === "home" ? (
         <HomePage onShop={goShop} />
       ) : route.name === "story" ? (

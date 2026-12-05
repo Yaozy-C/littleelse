@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { listedProducts, sortProducts, type Product } from "../../shared/catalog";
 import { ProductCard } from "./ProductCard";
+import { SeoLink } from "./SeoLink";
 import { ShopBanner, type ShopFilter } from "./ShopBanner";
 
 type Props = {
@@ -44,6 +45,7 @@ export function ShopPage({ products, onOpen, onNav }: Props) {
       <ShopBanner filter={filter} onFilter={setFilter} counts={counts} />
 
       <section className="collection-section" aria-label="Products">
+        <h2 className="sr-only">The lunch bags.</h2>
         <div className="product-grid" data-reveal-group key={filter}>
           {cards.map(({ product, variant }) => (
             <ProductCard
@@ -56,12 +58,12 @@ export function ShopPage({ products, onOpen, onNav }: Props) {
         </div>
 
         <div className="shop-notes" data-reveal>
-          <button className="text-link" onClick={() => onNav("/sizes")}>
+          <SeoLink href="/sizes" onNav={onNav}>
             Lunch bag size guide <ArrowRight size={14} />
-          </button>
-          <button className="text-link" onClick={() => onNav("/lunch-bag")}>
+          </SeoLink>
+          <SeoLink href="/lunch-bag" onNav={onNav}>
             Lunch bag guide <ArrowRight size={14} />
-          </button>
+          </SeoLink>
         </div>
       </section>
     </main>

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { brandFaqs } from "../../shared/seo";
 import { BrandSeal } from "./Graphics";
+import { SeoLink } from "./SeoLink";
 import { FaqList } from "./Faq";
 import { TikTokProfileLink } from "./TikTokProfileLink";
 
@@ -26,12 +27,12 @@ export function BrandSeoPage({
               leak-proof PEVA lining and three colours.
             </p>
             <div className="seo-actions">
-              <button className="button" onClick={onShop}>
+              <SeoLink href="/shop" onNav={() => onShop()} className="button">
                 Shop the insulated lunch bag <ArrowRight size={15} />
-              </button>
-              <button className="text-link" onClick={() => onNav("/lunch-bag")}>
+              </SeoLink>
+              <SeoLink href="/lunch-bag" onNav={onNav}>
                 Read the insulated lunch bag guide <ArrowRight size={14} />
-              </button>
+              </SeoLink>
             </div>
           </div>
           <figure className="seo-hero-figure" data-reveal="media" data-reveal-delay="90">
@@ -134,6 +135,29 @@ export function BrandSeoPage({
               <h3>Quiet, with a little defiance</h3>
               <p>No logos shouting. A little colour, a little shape, a small refusal of the obvious.</p>
             </article>
+          </div>
+        </section>
+
+        <section className="seo-section" aria-labelledby="where-to-buy">
+          <div className="seo-section-head">
+            <p className="eyebrow">Where to buy</p>
+            <h2 id="where-to-buy">Where to buy Little Else.</h2>
+          </div>
+          <div className="seo-prose">
+            <p>
+              The lunch bag is sold on TikTok Shop in the US; this site is the
+              lookbook, with sizes, materials and care.
+            </p>
+            <p>
+              <SeoLink href="/tiktok-shop" onNav={onNav}>
+                See how TikTok Shop works
+              </SeoLink>
+              , or read the{" "}
+              <SeoLink href="/lunch-bag" onNav={onNav}>
+                insulated lunch bag guide
+              </SeoLink>
+              .
+            </p>
           </div>
         </section>
 

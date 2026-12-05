@@ -9,11 +9,10 @@ import { TikTokProfileLink } from "./TikTokProfileLink";
 type Props = {
   products: Product[];
   onShop: () => void;
-  onOpen: (product: Product, variantId?: string) => void;
   onNav: (path: string) => void;
 };
 
-export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
+export function LunchBagSeoPage({ products, onShop, onNav }: Props) {
   const sizes = sortProducts(products.filter((p) => p.category === "lunch-bags"));
   const hero = sizes.find((p) => p.sizeKey === "15l") || sizes[0];
 
@@ -24,7 +23,7 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
           <div className="seo-hero-copy" data-reveal>
             <p className="eyebrow">Insulated lunch bag</p>
             <h1 id="lunch-seo-title">
-              The Little Else insulated lunch bag, in 15L and 25L.
+              The insulated lunch bag, in 15L and 25L.
             </h1>
             <p>
               Two capacities, three colours. A leak-proof PEVA lining and an
@@ -144,9 +143,9 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
                 {sizes.map((product) => (
                   <tr key={product.id}>
                     <th scope="row">
-                      <button onClick={() => onOpen(product, "black")}>
+                      <SeoLink href={`/shop/${product.id}`} onNav={onNav}>
                         {product.size}
-                      </button>
+                      </SeoLink>
                     </th>
                     <td data-label="Capacity">{product.capacityL} litres</td>
                     <td data-label="Dimensions">{product.dimensions}</td>
@@ -190,9 +189,9 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-                <button className="text-link" onClick={() => onOpen(product, "black")}>
+                <SeoLink href={`/shop/${product.id}`} onNav={onNav}>
                   View {product.size} <ArrowRight size={14} />
-                </button>
+                </SeoLink>
               </article>
             ))}
             <article data-reveal>
@@ -208,6 +207,38 @@ export function LunchBagSeoPage({ products, onShop, onOpen, onNav }: Props) {
               </SeoLink>
             </article>
           </div>
+        </section>
+
+        <section className="seo-section" aria-labelledby="lunch-where" data-reveal>
+          <div className="seo-section-head">
+            <p className="eyebrow">Where it goes</p>
+            <h2 id="lunch-where">The commute, the desk, the shift, the picnic.</h2>
+          </div>
+          <div className="seo-materials">
+            <div>
+              <span>Commute</span>
+              <p>The 15L disappears into a tote, and the strap comes off when the train is full.</p>
+            </div>
+            <div>
+              <span>Desk day</span>
+              <p>The wide zip opens flat on a counter, and the structured base keeps the bag upright.</p>
+            </div>
+            <div>
+              <span>12-hour shift</span>
+              <p>The 25L takes two containers, a litre of water and an ice pack for the second meal.</p>
+            </div>
+            <div>
+              <span>Picnic</span>
+              <p>The 25L holds lunch for two, with a cold start and an ice pack in the shade.</p>
+            </div>
+          </div>
+          <p className="seo-caption">
+            Packing for a shift?{" "}
+            <SeoLink href="/lunch-bag-for-work" onNav={onNav}>
+              The work lunch bag guide
+            </SeoLink>{" "}
+            goes through both sizes, the commute and the long day.
+          </p>
         </section>
 
         <section className="seo-section" aria-labelledby="lunch-durability">
